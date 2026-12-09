@@ -8,6 +8,8 @@ import { PaymentMethods } from "@/components/sections/PaymentMethods";
 import { Advantages } from "@/components/sections/Advantages";
 import { keyFeatures } from "@/data/advantages";
 import { SmmProvider } from "@/components/sections/SmmProvider";
+import { KeyPower } from "@/components/sections/KeyPower";
+import { SocialMedia } from "@/components/sections/SocialMedia";
 export default function Home ()
 {
   return (
@@ -27,6 +29,8 @@ export default function Home ()
         <div>
           <Advantages id="advantages" content={ keyFeatures } />
           <SmmProvider />
+          <KeyPower />
+          <SocialMedia />
         </div>
       </main>
     </>
