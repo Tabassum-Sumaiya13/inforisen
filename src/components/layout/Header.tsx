@@ -23,16 +23,14 @@ export function Header ()
 {
   const reduce = useReducedMotion();
   const { scrollY, scrollYProgress } = useScroll();
-  const [ hidden, setHidden ] = useState( false );
   const [ scrolled, setScrolled ] = useState( false );
   const [ open, setOpen ] = useState( false );
   const activeId = useActiveSection( SECTION_IDS );
 
+  // Simplified scroll handler (no more hide logic)
   useMotionValueEvent( scrollY, "change", ( y ) =>
   {
-    const prev = scrollY.getPrevious() ?? 0;
     setScrolled( y > 24 );
-    setHidden( y > prev && y > 160 && !open );
   } );
 
   useEffect( () =>
@@ -62,13 +60,11 @@ export function Header ()
 
   return (
     <motion.header
-  
-      animate={ { y: hidden ? "-100%" : "0%" } }
-      transition={ { duration: reduce ? 0 : 0.3, ease: "easeOut" } }
       className={ cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,box-shadow] duration-300",
         solid
-          ? "bg-page/70 shadow-[inset_0_-1px_0_rgba(143,84,46,0.3)] backdrop-blur-md"          : "bg-glass",
+          ? "bg-page/70 shadow-[inset_0_-1px_0_rgba(143,84,46,0.3)] backdrop-blur-md"
+          : "bg-glass",
       ) }
     >
       <Container className="flex h-[88px] items-center justify-between">

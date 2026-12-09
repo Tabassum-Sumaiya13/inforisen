@@ -15,6 +15,9 @@ import { WhyChoose } from "@/components/sections/WhyChoose";
 import { ClientFeedback } from "@/components/sections/ClientFeedback";
 import { BestProvider } from "@/components/sections/BestProvider";
 import { Faq } from "@/components/sections/Faq";
+import { Blogs } from "@/components/sections/Blogs";
+import { PaymentGateways } from "@/components/sections/PaymentGateways";
+import { Footer } from "@/components/layout/Footer";
 export default function Home ()
 {
   return (
@@ -45,8 +48,12 @@ export default function Home ()
         <div>
           <BestProvider />
           <Faq />
-  </div>
+        </div>
+        <Blogs />
+        <PaymentGateways />
+
       </main>
+      <Footer />
     </>
   );
 }
