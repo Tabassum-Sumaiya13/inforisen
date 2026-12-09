@@ -10,6 +10,8 @@ import { keyFeatures } from "@/data/advantages";
 import { SmmProvider } from "@/components/sections/SmmProvider";
 import { KeyPower } from "@/components/sections/KeyPower";
 import { SocialMedia } from "@/components/sections/SocialMedia";
+import { Affiliate } from "@/components/sections/Affiliate";
+import { WhyChoose } from "@/components/sections/WhyChoose";
 export default function Home ()
 {
   return (
@@ -31,6 +33,10 @@ export default function Home ()
           <SmmProvider />
           <KeyPower />
           <SocialMedia />
+          <Affiliate />
+
+          <WhyChoose />
+          <Advantages id="key-features" content={ keyFeatures } />
         </div>
       </main>
     </>
