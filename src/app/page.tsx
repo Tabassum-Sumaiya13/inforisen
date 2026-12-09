@@ -14,6 +14,7 @@ import { Affiliate } from "@/components/sections/Affiliate";
 import { WhyChoose } from "@/components/sections/WhyChoose";
 import { ClientFeedback } from "@/components/sections/ClientFeedback";
 import { BestProvider } from "@/components/sections/BestProvider";
+import { Faq } from "@/components/sections/Faq";
 export default function Home ()
 {
   return (
@@ -43,8 +44,8 @@ export default function Home ()
         <ClientFeedback />
         <div>
           <BestProvider />
-          {/* <Faq /> next */ }
-        </div>
+          <Faq />
+  </div>
       </main>
     </>
   );
