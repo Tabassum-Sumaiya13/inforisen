@@ -3,10 +3,10 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 
 type ButtonProps = {
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "outline"; // <-- Added "outline"
   href?: string;
-  icon?: ReactNode; // shown before the text
-  iconAfter?: ReactNode; // shown after the text
+  icon?: ReactNode;
+  iconAfter?: ReactNode;
   className?: string;
   children: ReactNode;
   onClick?: () => void;
@@ -14,15 +14,17 @@ type ButtonProps = {
 
 const base =
   "group relative inline-flex h-14 items-center justify-center gap-2 overflow-hidden rounded-xl whitespace-nowrap " +
-  "px-6 py-3 text-base font-semibold text-light transition duration-300 " +
+  "px-6 py-3 text-base font-semibold transition duration-300 " +
   "hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 const variants = {
   primary:
-    "border border-white bg-gradient-to-b from-primary to-primary-deep " +
+    "text-light border border-white bg-gradient-to-b from-primary to-primary-deep " +
     "shadow-[0_24.721px_16.129px_rgba(255,138,61,0.2),0_4px_2px_rgba(255,138,61,0.16),inset_0_1px_16px_#ffeddb,inset_0_1px_4px_#ffeddb] " +
     "hover:shadow-[0_28px_20px_rgba(255,138,61,0.3),0_4px_2px_rgba(255,138,61,0.16),inset_0_1px_16px_#ffeddb,inset_0_1px_4px_#ffeddb]",
-  secondary: "border border-[#fdf5a6] hover:bg-white/5",
+  secondary: "text-light border border-[#fdf5a6] hover:bg-white/5",
+  // Added the new outline variant here:
+  outline: "border border-[#FDF5A6] text-primary hover:bg-glass",
 };
 
 // Soft grain made with code (no image file needed)

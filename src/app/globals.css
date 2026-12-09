@@ -36,6 +36,7 @@
   --color-glass: var(--glass);
   --color-page: var(--page);
   --color-logo: var(--logo);
+  --color-chip: #e8ebee;
   --spacing-section: clamp(4rem, 8vw, 9.375rem);
 
   --font-sans: var(--nf-geist), system-ui, sans-serif;

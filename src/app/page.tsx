@@ -3,7 +3,11 @@ import { Hero } from "@/components/sections/Hero";
 import { GlobalGrowth } from "@/components/sections/GlobalGrowth";
 import { Counter } from "@/components/sections/Counter";
 import { SmmServices } from "@/components/sections/SmmServices";
-
+import { HowToUse } from "@/components/sections/HowToUse";
+import { PaymentMethods } from "@/components/sections/PaymentMethods";
+import { Advantages } from "@/components/sections/Advantages";
+import { keyFeatures } from "@/data/advantages";
+import { SmmProvider } from "@/components/sections/SmmProvider";
 export default function Home ()
 {
   return (
@@ -18,6 +22,12 @@ export default function Home ()
           
         </div>
         <SmmServices />
+        <HowToUse />
+        <PaymentMethods />
+        <div>
+          <Advantages id="advantages" content={ keyFeatures } />
+          <SmmProvider />
+        </div>
       </main>
     </>
   );
