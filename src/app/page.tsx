@@ -12,6 +12,8 @@ import { KeyPower } from "@/components/sections/KeyPower";
 import { SocialMedia } from "@/components/sections/SocialMedia";
 import { Affiliate } from "@/components/sections/Affiliate";
 import { WhyChoose } from "@/components/sections/WhyChoose";
+import { ClientFeedback } from "@/components/sections/ClientFeedback";
+import { BestProvider } from "@/components/sections/BestProvider";
 export default function Home ()
 {
   return (
@@ -37,6 +39,11 @@ export default function Home ()
 
           <WhyChoose />
           <Advantages id="key-features" content={ keyFeatures } />
+        </div>
+        <ClientFeedback />
+        <div>
+          <BestProvider />
+          {/* <Faq /> next */ }
         </div>
       </main>
     </>
