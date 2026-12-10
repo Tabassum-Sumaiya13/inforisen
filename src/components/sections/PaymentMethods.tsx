@@ -37,6 +37,7 @@ export function PaymentMethods ()
                     <Reveal delay={ 0.1 }>
                         <Button
                             href="#signup"
+                            magnetic
                             iconAfter={ <ArrowUpRight size={ 16 } aria-hidden className="relative" /> }
                             className="px-7"
                         >

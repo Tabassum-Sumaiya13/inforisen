@@ -5,6 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { keyPowerContent as c } from "@/data/key-power";
 import { KeyPowerCard } from "./key-power/KeyPowerCard";
+import { Spotlight } from "@/components/motion/Spotlight";
 
 export function KeyPower ()
 {

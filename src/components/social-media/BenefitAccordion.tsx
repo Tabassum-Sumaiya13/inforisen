@@ -8,6 +8,7 @@ import type { BenefitItem } from "@/data/social-media";
 type BenefitAccordionProps = {
     items: readonly BenefitItem[];
     defaultOpenId?: string;
+    
 };
 
 export function BenefitAccordion ( { items, defaultOpenId }: BenefitAccordionProps )
@@ -21,6 +22,7 @@ export function BenefitAccordion ( { items, defaultOpenId }: BenefitAccordionPro
                 const open = item.id === openId;
                 const panelId = `benefit-panel-${ item.id }`;
                 const btnId = `benefit-btn-${ item.id }`;
+                
                 return (
                     <div
                         key={ item.id }

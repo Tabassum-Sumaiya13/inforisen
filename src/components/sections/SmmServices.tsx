@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform, type Variants } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -15,6 +15,16 @@ import { PLATFORMS } from "@/data/services";
 const BADGE = { left: "59.7%", top: "13.4%", width: "34.3%", aspectRatio: "1" } as const;
 
 const ROWS = [ PLATFORMS.slice( 0, 6 ), PLATFORMS.slice( 6 ) ];
+
+const textParent: Variants = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
+};
+
+const textItem: Variants = {
+    hidden: { opacity: 0, y: 12 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: "easeOut" } },
+};
 
 function Sparkle ( { size, delay }: { size: number; delay: number } )
 {
@@ -52,6 +62,31 @@ export function SmmServices ()
     const [ active, setActive ] = useState( 0 );
     const tabRefs = useRef<( HTMLButtonElement | null )[]>( [] );
     const current = PLATFORMS[ active ];
+
+    // Parallax values
+    const mx = useMotionValue( 0 );
+    const my = useMotionValue( 0 );
+    const sx = useSpring( mx, { stiffness: 120, damping: 18 } );
+    const sy = useSpring( my, { stiffness: 120, damping: 18 } );
+
+    const badgeX = useTransform( sx, ( v ) => v * 18 );
+    const badgeY = useTransform( sy, ( v ) => v * 18 );
+    const sceneX = useTransform( sx, ( v ) => v * -6 );
+    const sceneY = useTransform( sy, ( v ) => v * -6 );
+
+    const onPanelMove = ( e: ReactPointerEvent<HTMLDivElement> ) =>
+    {
+        if ( reduce || e.pointerType !== "mouse" ) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        mx.set( ( ( e.clientX - r.left ) / r.width ) * 2 - 1 );
+        my.set( ( ( e.clientY - r.top ) / r.height ) * 2 - 1 );
+    };
+
+    const onPanelLeave = () =>
+    {
+        mx.set( 0 );
+        my.set( 0 );
+    };
 
     const onKeyDown = ( e: KeyboardEvent, i: number ) =>
     {
@@ -159,6 +194,8 @@ export function SmmServices ()
                                     animate={ { opacity: 1, y: 0 } }
                                     exit={ reduce ? undefined : { opacity: 0, y: -16 } }
                                     transition={ { duration: 0.3, ease: "easeOut" } }
+                                    onPointerMove={ onPanelMove }
+                                    onPointerLeave={ onPanelLeave }
                                     className="flex flex-col items-center justify-center gap-10 p-6 lg:min-h-[499px] lg:flex-row lg:gap-20 lg:px-[70px] lg:py-1"
                                 >
                                     <div className="relative aspect-[580/488] w-full max-w-[580px] shrink-0">
@@ -166,7 +203,7 @@ export function SmmServices ()
                                         <motion.div
                                             key={ current.slug }
                                             className="absolute z-0"
-                                            style={ BADGE }
+                                            style={ { ...BADGE, x: badgeX, y: badgeY } }
                                             initial={ reduce ? false : { opacity: 0, scale: 0.6, rotate: -12 } }
                                             animate={ { opacity: 1, scale: 1, rotate: 0 } }
                                             transition={ { type: "spring", stiffness: 260, damping: 20 } }
@@ -194,31 +231,37 @@ export function SmmServices ()
                                         </motion.div>
 
                                         {/* shared scene: woman, heart, target, rocket, orange panel */ }
-                                        <Image
-                                            src="/images/services/services-scene.svg"
-                                            alt={ `${ current.name } SMM panel` }
-                                            fill
-                                            sizes="(min-width: 1024px) 580px, 90vw"
-                                            className="z-10 object-contain object-bottom"
-                                        />
+                                        <motion.div className="absolute inset-0 z-10" style={ { x: sceneX, y: sceneY } }>
+                                            <Image
+                                                src="/images/services/services-scene.svg"
+                                                alt={ `${ current.name } SMM panel` }
+                                                fill
+                                                sizes="(min-width: 1024px) 580px, 90vw"
+                                                className="object-contain object-bottom"
+                                            />
+                                        </motion.div>
                                     </div>
 
-                                    <div className="flex w-full max-w-[600px] flex-col items-start gap-8">
+                                    <motion.div
+                                        className="flex w-full max-w-[600px] flex-col items-start gap-8"
+                                        variants={ textParent }
+                                        initial={ reduce ? false : "hidden" }
+                                        animate="show"
+                                    >
                                         <div className="flex flex-col gap-3">
-                                            <h3 className="text-2xl font-semibold leading-[1.5] text-primary">
+                                            <motion.h3 variants={ textItem } className="text-2xl font-semibold leading-[1.5] text-primary">
                                                 Best SMM Panel for { current.name }
-                                            </h3>
-                                            <p className="text-base font-medium leading-6 text-body">
+                                            </motion.h3>
+                                            <motion.p variants={ textItem } className="text-base font-medium leading-6 text-body">
                                                 { current.text }
-                                            </p>
+                                            </motion.p>
                                         </div>
-                                        <Button
-                                            href="#pricing"
-                                            iconAfter={ <ArrowUpRight size={ 16 } aria-hidden className="relative" /> }
-                                        >
-                                            Our { current.name } Service
-                                        </Button>
-                                    </div>
+                                        <motion.div variants={ textItem }>
+                                            <Button href="#pricing" magnetic iconAfter={ <ArrowUpRight size={ 16 } aria-hidden className="relative" /> }>
+                                                Our { current.name } Service
+                                            </Button>
+                                        </motion.div>
+                                    </motion.div>
                                 </motion.div>
                             </AnimatePresence>
                         </div>
@@ -228,6 +271,7 @@ export function SmmServices ()
                 <Reveal>
                     <Button
                         href="#pricing"
+                        magnetic
                         iconAfter={ <ArrowUpRight size={ 16 } aria-hidden className="relative" /> }
                         className="w-[298px] max-w-full"
                     >

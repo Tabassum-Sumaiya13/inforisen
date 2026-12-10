@@ -4,7 +4,14 @@ import { Button } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { WordReveal, type RevealLine } from "@/components/ui/WordReveal";
 import { HeroVisual } from "./HeroVisual";
+
+const HERO_LINES: RevealLine[] = [
+  { text: "World's Best and" },
+  { text: "Cheapest SMM Panel", className: "text-primary" },
+  { text: "Services Provider" },
+];
 
 export function Hero ()
 {
@@ -42,14 +49,11 @@ export function Hero ()
               <Reveal>
                 <Tag>World&apos;s #1 SMM PANEL</Tag>
               </Reveal>
-              <Reveal delay={ 0.1 }>
-                <h1 className="font-display text-[34px] leading-[1.2] text-light sm:text-[40px] lg:text-[48px]">
-                  World&apos;s Best and <br />
-                  <span className="text-primary">Cheapest SMM Panel </span>
-                  <br />
-                  Services Provider
-                </h1>
-              </Reveal>
+              <WordReveal
+                lines={ HERO_LINES }
+                delay={ 0.1 }
+                className="font-display text-[34px] leading-[1.2] text-light sm:text-[40px] lg:text-[48px]"
+              />
             </div>
             <Reveal delay={ 0.2 }>
               <div className="flex max-w-[577px] flex-col gap-2 text-base font-medium leading-[1.6] text-body">
@@ -66,12 +70,13 @@ export function Hero ()
             <div className="flex flex-wrap gap-3">
               <Button
                 href="#signin"
+                magnetic
                 icon={ <Lock size={ 16 } aria-hidden className="relative" /> }
                 className="w-[206px]"
               >
                 Sign In
               </Button>
-              <Button href="#signup" variant="secondary" className="w-[200px]">
+              <Button href="#signup" variant="secondary" magnetic className="w-[200px]">
                 Create An Account
               </Button>
             </div>

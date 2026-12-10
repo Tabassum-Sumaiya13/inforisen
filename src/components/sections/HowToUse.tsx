@@ -6,6 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { STEPS } from "@/data/how-to-use";
 import { StepCard } from "./how-to-use/StepCard";
+import { StepScroller } from "./how-to-use/StepScroller";
 
 // Figma layer "World Map" (1400 x 1232, starts 212px from the top)
 const WORLD_MAP = encodeURI( "/images/how-to-use/World Map.png" );
@@ -16,7 +17,7 @@ export function HowToUse ()
         <section
             id="how-to-use"
             aria-labelledby="how-to-use-title"
-            className="relative overflow-clip"
+            className="relative overflow-x-clip"
         >
             <div
                 aria-hidden
@@ -38,15 +39,18 @@ export function HowToUse ()
                     <span className="block text-primary lg:whitespace-nowrap">Follow these easy steps.</span>
                 </SectionHeading>
 
-                <ol className="grid w-full grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-[60px]">
-                    { STEPS.map( ( step, i ) => (
-                        <StepCard key={ step.id } step={ step } index={ i } />
-                    ) ) }
-                </ol>
+                <StepScroller>
+                    <ol className="relative z-[1] grid w-full grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-[60px]">
+                        { STEPS.map( ( step, i ) => (
+                            <StepCard key={ step.id } step={ step } index={ i } />
+                        ) ) }
+                    </ol>
+                </StepScroller>
 
                 <Reveal>
                     <Button
                         href="#signup"
+                        magnetic
                         iconAfter={ <ArrowUpRight size={ 16 } aria-hidden className="relative" /> }
                         className="px-7"
                     >

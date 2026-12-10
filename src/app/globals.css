@@ -12,6 +12,13 @@
   --glass: rgba(255, 255, 255, 0.04);
   --page: #000000;
   --logo: #ffffff;
+
+  /* glass tokens (dark) */
+  --glass-hi: rgba(255, 255, 255, 0.14);
+  --glass-lo: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shine: rgba(255, 255, 255, 0.35);
+  --glass-shadow: rgba(0, 0, 0, 0.35);
 }
 
 /* ---------- Light theme ---------- */
@@ -24,6 +31,13 @@
   --glass: rgba(35, 31, 32, 0.05);
   --page: #fff8f2;
   --logo: #231f20;
+
+  /* glass tokens (light) */
+  --glass-hi: rgba(255, 255, 255, 0.6);
+  --glass-lo: rgba(255, 255, 255, 0.2);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-shine: rgba(255, 255, 255, 0.9);
+  --glass-shadow: rgba(143, 84, 46, 0.18);
 }
 
 @theme inline {
@@ -38,12 +52,30 @@
   --color-logo: var(--logo);
   --color-chip: #e8ebee;
   --color-eps: #0d6b4f;
+  --color-glass-shine: var(--glass-shine);
   --spacing-section: clamp(4rem, 8vw, 9.375rem);
 
   --font-sans: var(--nf-geist), system-ui, sans-serif;
   --font-mono: var(--nf-geist-mono), ui-monospace, monospace;
   --font-inter: var(--nf-inter), system-ui, sans-serif;
   --font-display: var(--nf-poetsen), system-ui, sans-serif;
+
+  --animate-sheen: sheen 5s ease-in-out infinite;
+
+  @keyframes sheen {
+    0%, 55% { transform: translateX(0) skewX(-15deg); }
+    100%    { transform: translateX(450%) skewX(-15deg); }
+  }
+}
+
+@utility glass {
+  background: linear-gradient(135deg, var(--glass-hi), var(--glass-lo));
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-shine),
+    0 8px 32px var(--glass-shadow);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
 html {
@@ -66,4 +98,26 @@ body {
   body {
     transition: none;
   }
+}
+
+/* Step cards grow + glow on hover */
+[data-step-card] {
+  transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1), translate 0.3s, transform 0.3s, border-color 0.45s, box-shadow 0.45s, background-color 0.3s;
+}
+[data-step-card][data-step-active="true"] {
+  scale: 1.03;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary), 0 24px 50px -16px color-mix(in srgb, var(--primary) 55%, transparent);
+}
+@media (hover: hover) {
+  [data-step-card]:hover {
+    scale: 1.03;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary), 0 24px 50px -16px color-mix(in srgb, var(--primary) 55%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-step-card] { transition: none; }
+  [data-step-card][data-step-active="true"],
+  [data-step-card]:hover { scale: none; }
 }
