@@ -9,7 +9,10 @@ const geist = Geist({ subsets: ["latin"], variable: "--nf-geist" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--nf-geist-mono" });
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["500", "700", "800"],
+  // Only 700/800 are used (header logo, hero logo card). 500 was downloaded but never rendered.
+  weight: ["700", "800"],
+  // Used only in small logo text, not first paint: skip the preload to save bandwidth.
+  preload: false,
   variable: "--nf-inter",
 });
 const poetsen = Poetsen_One({
@@ -22,6 +25,12 @@ export const metadata: Metadata = {
   title: "Inforisen | World's Best and Cheapest SMM Panel",
   description:
     "4,562+ services across 12 platforms. Fast delivery, low prices, one dashboard.",
+  openGraph: {
+    title: "Inforisen | World's Best and Cheapest SMM Panel",
+    description:
+      "4,562+ services across 12 platforms. Fast delivery, low prices, one dashboard.",
+    type: "website",
+  },
 };
 
 export default function RootLayout ( { children }: LayoutProps<"/"> )
