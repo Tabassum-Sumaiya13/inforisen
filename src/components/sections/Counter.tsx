@@ -15,6 +15,7 @@ import { CountUp } from "@/components/ui/CountUp";
 import { Reveal } from "@/components/ui/Reveal";
 import { MovingOrangeGlow } from "@/components/motion/MovingOrangeGlow";
 import { Spotlight } from "@/components/motion/Spotlight";
+import { STAGGER_DELAY } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
 const STATS: { label: string; value: number; icon: LucideIcon }[] = [
@@ -39,15 +40,13 @@ export function Counter ()
                     { STATS.map( ( { label, value, icon: Icon }, i ) => (
                         <Reveal
                             key={ label }
-                            delay={ i * 0.08 }
+                            delay={ ( i % 4 ) * STAGGER_DELAY + Math.floor( i / 4 ) * STAGGER_DELAY }
                             className="w-full sm:w-[calc((100%-31px)/2)] lg:w-[calc((100%-93px)/4)]"
                         >
                             <Spotlight tilt max={ 8 } className="w-full rounded-xl">
                                 <div
                                     className={ cn(
-                                        "group flex h-[186px] flex-col items-center gap-8 rounded-xl border border-white/10 pt-[19px]",
-                                        "shadow-[0_0_0_1px_rgba(143,84,46,0.8)] transition duration-300",
-                                        "hover:-translate-y-1 hover:shadow-[0_0_0_1px_rgba(255,138,61,0.9),0_16px_40px_rgba(255,138,61,0.18)]",
+                                        "group card-hover flex h-[186px] flex-col items-center gap-8 rounded-xl border border-line/80 pt-[19px]",
                                         "bg-linear-to-br from-surface via-surface via-60% to-primary-deep/90",
                                         i % 2 === 1 && "bg-linear-to-bl",
                                     ) }

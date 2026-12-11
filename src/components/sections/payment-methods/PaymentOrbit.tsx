@@ -25,6 +25,8 @@ type OrbitLogoProps = {
     onHover: ( v: boolean ) => void;
 };
 
+const round = ( n: number, digits = 2 ) => Number( n.toFixed( digits ) );
+
 function OrbitLogo ( { logo, i, angle, reduce, onHover }: OrbitLogoProps )
 {
     // Figma spot → radius + start angle on its own ellipse
@@ -33,8 +35,8 @@ function OrbitLogo ( { logo, i, angle, reduce, onHover }: OrbitLogoProps )
     const rho = Math.hypot( dx, dy );
     const a0 = Math.atan2( dy, dx );
 
-    const left = useTransform( angle, ( a ) => `${ ( ( ORBIT.cx + rho * Math.cos( a0 + a ) ) / BOX.w ) * 100 }%` );
-    const top = useTransform( angle, ( a ) => `${ ( ( ORBIT.cy + ( rho * Math.sin( a0 + a ) ) / ORBIT.k ) / BOX.h ) * 100 }%` );
+    const left = useTransform( angle, ( a ) => `${ round( ( ( ORBIT.cx + rho * Math.cos( a0 + a ) ) / BOX.w ) * 100 ) }%` );
+    const top = useTransform( angle, ( a ) => `${ round( ( ( ORBIT.cy + ( rho * Math.sin( a0 + a ) ) / ORBIT.k ) / BOX.h ) * 100 ) }%` );
 
     // depth: -1 = back (top), +1 = front (bottom)
     const depth = useTransform( angle, ( a ) => Math.sin( a0 + a ) );
@@ -42,10 +44,10 @@ function OrbitLogo ( { logo, i, angle, reduce, onHover }: OrbitLogoProps )
     // 0 on the front half, grows smoothly to 1 at the very back
     const back = useTransform( depth, ( d ) => Math.pow( Math.max( 0, -d ), 1.5 ) );
 
-    const scale = useTransform( back, ( b ) => 1 - b * 0.3 );        // 1 → 0.7
-    const opacity = useTransform( back, ( b ) => 1 - b * 0.65 );     // 1 → 0.35
-    const filter = useTransform( back, ( b ) => ( b < 0.02 ? "none" : `blur(${ b * 5 }px)` ) );
-    const rotate = useTransform( depth, ( d ) => d * 8 );            // softer tilt
+    const scale = useTransform( back, ( b ) => round( 1 - b * 0.3, 3 ) );        // 1 → 0.7
+    const opacity = useTransform( back, ( b ) => round( 1 - b * 0.65, 3 ) );     // 1 → 0.35
+    const filter = useTransform( back, ( b ) => ( b < 0.02 ? "none" : `blur(${ round( b * 5, 1 ) }px)` ) );
+    const rotate = useTransform( depth, ( d ) => round( d * 8 ) );               // softer tilt (rounded for SSR parity)
     const zIndex = useTransform( depth, ( d ) => Math.round( d * 10 ) + 10 );
     const pointerEvents = useTransform( back, ( b ) => ( b > 0.6 ? "none" : "auto" ) );
 

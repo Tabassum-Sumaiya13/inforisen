@@ -70,7 +70,7 @@ export function ReviewCard({
     <article
       ref={cardRef}
       onPointerMove={onPointerMove}
-      className="group relative flex h-[245px] flex-col items-center justify-center gap-6 overflow-hidden rounded-[20px] border border-line/80 bg-glass backdrop-blur-md transition-[transform,border-color,box-shadow] duration-300 hover:border-primary/90 hover:shadow-[0_22px_50px_-20px_color-mix(in_srgb,var(--primary)_45%,transparent)] motion-safe:hover:-translate-y-1"
+      className="group card-hover relative flex h-[245px] flex-col items-center justify-center gap-6 overflow-hidden rounded-[20px] border border-line/80 bg-glass backdrop-blur-md"
     >
       {/* Top glass edge highlight */}
       <div

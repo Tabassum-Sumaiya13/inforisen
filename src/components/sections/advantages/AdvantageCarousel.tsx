@@ -3,7 +3,13 @@
 import { useState } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { EASE_OUT_EXPO, VIEWPORT_ONCE } from "@/lib/motion";
+import {
+    EASE_OUT_EXPO,
+    REVEAL_DURATION,
+    REVEAL_Y,
+    STAGGER_DELAY,
+    VIEWPORT_ONCE,
+} from "@/lib/motion";
 import type { AdvantageItem } from "@/data/advantages";
 import { AdvantageCard } from "./AdvantageCard";
 
@@ -26,17 +32,17 @@ export function AdvantageCarousel ( { items, label }: AdvantageCarouselProps )
         ? undefined
         : {
             hidden: {},
-            show: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
+            show: { transition: { staggerChildren: STAGGER_DELAY, delayChildren: 0.04 } },
         };
     const cardVariants: Variants | undefined = reduce
         ? undefined
         : {
-            hidden: { opacity: 0, y: 28, scale: 0.96 },
+            hidden: { opacity: 0, y: REVEAL_Y, scale: 0.96 },
             show: {
                 opacity: 1,
                 y: 0,
                 scale: 1,
-                transition: { duration: 0.55, ease: EASE_OUT_EXPO },
+                transition: { duration: REVEAL_DURATION, ease: EASE_OUT_EXPO },
             },
         };
 

@@ -32,7 +32,7 @@ export function CountryCard({ item, side }: CountryCardProps) {
         )}
       />
 
-      <div className="relative flex min-h-[202px] flex-col gap-2 rounded-lg border border-line/60 bg-linear-to-br from-glass to-transparent p-6 transition-[border-color,box-shadow] duration-300 group-hover:border-primary/50 group-hover:shadow-[0_18px_42px_-18px_color-mix(in_srgb,var(--primary)_35%,transparent)] sm:p-10">
+      <div className="card-hover relative flex min-h-[202px] flex-col gap-2 rounded-lg border border-line/60 bg-linear-to-br from-glass to-transparent p-6 sm:p-10">
         <h3 className="text-xl font-semibold leading-normal text-primary">
           {item.title}
         </h3>

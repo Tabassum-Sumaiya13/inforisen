@@ -53,7 +53,6 @@ export function HeroVisual ()
   }, [ reduce, mx, my ] );
 
   // Parallax depth values per layer
-  const glowDepth = useDepth( sx, sy, 8 );
   const ringDepth = useDepth( sx, sy, -10 );
   const boardDepth = useDepth( sx, sy, 22 );
   const womanDepth = useDepth( sx, sy, 6 );

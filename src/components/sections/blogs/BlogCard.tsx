@@ -12,6 +12,13 @@ import {
   useSpring,
 } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import {
+  EASE_OUT_EXPO,
+  REVEAL_DURATION,
+  REVEAL_Y,
+  STAGGER_DELAY,
+  VIEWPORT_ONCE,
+} from "@/lib/motion";
 import type { BlogPost } from "@/data/blogs";
 
 type BlogCardProps = {
@@ -19,13 +26,10 @@ type BlogCardProps = {
   index: number;
 };
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
 export function BlogCard({ post, index }: BlogCardProps) {
   const reduce = useReducedMotion();
   const frameRef = useRef<HTMLDivElement>(null);
 
-  // Subtle 3D perspective tilt + cursor spotlight on the image frame
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
   const mx = useMotionValue(50);
@@ -57,7 +61,7 @@ export function BlogCard({ post, index }: BlogCardProps) {
     ry.set(0);
   }
 
-  const baseDelay = index * 0.14;
+  const baseDelay = index * STAGGER_DELAY;
 
   return (
     <motion.article
@@ -66,10 +70,10 @@ export function BlogCard({ post, index }: BlogCardProps) {
           ? false
           : {
               opacity: 0,
-              y: 44,
-              scale: 0.94,
-              rotateX: 10,
-              rotateY: (index - 1) * -4,
+              y: REVEAL_Y + 8,
+              scale: 0.96,
+              rotateX: 8,
+              rotateY: (index - 1) * -3,
             }
       }
       whileInView={{
@@ -79,12 +83,12 @@ export function BlogCard({ post, index }: BlogCardProps) {
         rotateX: 0,
         rotateY: 0,
       }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.75, delay: baseDelay, ease: EASE }}
+      viewport={VIEWPORT_ONCE}
+      transition={{ duration: REVEAL_DURATION, delay: baseDelay, ease: EASE_OUT_EXPO }}
       style={reduce ? undefined : { transformPerspective: 1000 }}
-      className="group flex flex-col gap-6 transition-transform duration-300 motion-safe:hover:-translate-y-1.5"
+      className="group flex flex-col gap-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:hover:-translate-y-1"
     >
-      {/* Image frame with clip-unfold appearance, 3D tilt, and light sweep */}
+      {/* Image frame with clip-unfold appearance, 3D tilt, and unified hover glow */}
       <motion.div
         ref={frameRef}
         onPointerMove={onPointerMove}
@@ -94,7 +98,7 @@ export function BlogCard({ post, index }: BlogCardProps) {
             ? undefined
             : { rotateX, rotateY, transformPerspective: 900 }
         }
-        className="relative aspect-[446/326] overflow-hidden rounded-[20px] ring-1 ring-inset ring-line/40 transition-[box-shadow,ring-color] duration-300 group-hover:shadow-[0_24px_48px_-20px_color-mix(in_srgb,var(--primary)_42%,transparent)] group-hover:ring-primary/60"
+        className="relative aspect-[446/326] overflow-hidden rounded-[20px] ring-1 ring-inset ring-line/60 transition-[box-shadow,ring-color] duration-300 group-hover:shadow-[0_20px_44px_-18px_color-mix(in_srgb,var(--primary)_40%,transparent)] group-hover:ring-primary"
       >
         <motion.div
           className="relative h-full w-full"
@@ -102,16 +106,20 @@ export function BlogCard({ post, index }: BlogCardProps) {
             reduce
               ? false
               : {
-                  clipPath: "inset(16% 0% 0% 0% round 20px)",
-                  scale: 1.12,
+                  clipPath: "inset(14% 0% 0% 0% round 20px)",
+                  scale: 1.1,
                 }
           }
           whileInView={{
             clipPath: "inset(0% 0% 0% 0% round 20px)",
             scale: 1,
           }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.85, delay: baseDelay + 0.05, ease: EASE }}
+          viewport={VIEWPORT_ONCE}
+          transition={{
+            duration: REVEAL_DURATION + 0.1,
+            delay: baseDelay + 0.04,
+            ease: EASE_OUT_EXPO,
+          }}
         >
           <Image
             src={post.image}
@@ -122,7 +130,6 @@ export function BlogCard({ post, index }: BlogCardProps) {
           />
         </motion.div>
 
-        {/* Pointer-tracked warm glow overlay */}
         {!reduce && (
           <motion.div
             aria-hidden
@@ -131,7 +138,6 @@ export function BlogCard({ post, index }: BlogCardProps) {
           />
         )}
 
-        {/* Diagonal glass sheen sweep on hover */}
         {!reduce && (
           <span
             aria-hidden
@@ -139,16 +145,15 @@ export function BlogCard({ post, index }: BlogCardProps) {
           />
         )}
 
-        {/* Category pill spring pop-in */}
         <motion.span
-          initial={reduce ? false : { opacity: 0, scale: 0.75, y: 10 }}
+          initial={reduce ? false : { opacity: 0, scale: 0.8, y: 8 }}
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={VIEWPORT_ONCE}
           transition={{
             type: "spring",
-            stiffness: 320,
+            stiffness: 300,
             damping: 20,
-            delay: baseDelay + 0.28,
+            delay: baseDelay + 0.22,
           }}
           className="absolute bottom-4 right-4 rounded-3xl bg-light px-3 py-1 text-xs font-medium text-primary shadow-sm transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-105"
         >
@@ -156,12 +161,15 @@ export function BlogCard({ post, index }: BlogCardProps) {
         </motion.span>
       </motion.div>
 
-      {/* Staggered editorial copy */}
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6, delay: baseDelay + 0.16, ease: EASE }}
+        viewport={VIEWPORT_ONCE}
+        transition={{
+          duration: REVEAL_DURATION,
+          delay: baseDelay + 0.12,
+          ease: EASE_OUT_EXPO,
+        }}
         className="flex flex-col gap-6"
       >
         <div className="flex flex-col gap-2">

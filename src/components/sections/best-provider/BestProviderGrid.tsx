@@ -10,7 +10,14 @@ import {
   type MotionValue,
 } from "framer-motion";
 import type { CountryProvider } from "@/data/countries";
-import { EASE_OUT_EXPO, SCROLL_SPRING, VIEWPORT_ONCE } from "@/lib/motion";
+import {
+  EASE_OUT_EXPO,
+  REVEAL_DURATION,
+  REVEAL_Y,
+  SCROLL_SPRING,
+  STAGGER_DELAY,
+  VIEWPORT_ONCE,
+} from "@/lib/motion";
 import { cn } from "@/lib/cn";
 import { CountryCard } from "./CountryCard";
 
@@ -74,11 +81,15 @@ function SyncedCountryBox({
       )}
       style={useTimelineSync ? { opacity, x, scale } : undefined}
       initial={
-        useTimelineSync || reduce ? false : { opacity: 0, y: 24 }
+        useTimelineSync || reduce ? false : { opacity: 0, y: REVEAL_Y }
       }
       whileInView={useTimelineSync ? undefined : { opacity: 1, y: 0 }}
       viewport={useTimelineSync ? undefined : VIEWPORT_ONCE}
-      transition={{ duration: 0.65, delay: index * 0.08, ease: EASE_OUT_EXPO }}
+      transition={{
+        duration: REVEAL_DURATION,
+        delay: index * STAGGER_DELAY,
+        ease: EASE_OUT_EXPO,
+      }}
     >
       <CountryCard item={item} side={side} />
     </motion.div>

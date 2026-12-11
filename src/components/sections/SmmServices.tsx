@@ -193,7 +193,7 @@ export function SmmServices ()
                                     initial={ reduce ? false : { opacity: 0, y: 16 } }
                                     animate={ { opacity: 1, y: 0 } }
                                     exit={ reduce ? undefined : { opacity: 0, y: -16 } }
-                                    transition={ { duration: 0.3, ease: "easeOut" } }
+                                    transition={ { duration: 0.35, ease: [ 0.22, 1, 0.36, 1 ] } }
                                     onPointerMove={ onPanelMove }
                                     onPointerLeave={ onPanelLeave }
                                     className="flex flex-col items-center justify-center gap-10 p-6 lg:min-h-[499px] lg:flex-row lg:gap-20 lg:px-[70px] lg:py-1"

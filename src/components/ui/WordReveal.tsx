@@ -2,6 +2,7 @@
 
 import { Fragment } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { EASE_OUT_EXPO, REVEAL_DURATION, VIEWPORT_ONCE } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
 export type RevealLine = { text: string; className?: string };
@@ -23,7 +24,7 @@ export function WordReveal ( { lines, className, delay = 0, as: heading = "h1", 
     };
     const wordVariants: Variants = {
         hidden: { y: reduce ? 0 : "110%" },
-        show: { y: 0, transition: { duration: 0.7, ease: [ 0.22, 1, 0.36, 1 ] } },
+        show: { y: 0, transition: { duration: REVEAL_DURATION, ease: EASE_OUT_EXPO } },
     };
 
     return (
@@ -32,7 +33,7 @@ export function WordReveal ( { lines, className, delay = 0, as: heading = "h1", 
             variants={ parentVariants }
             initial="hidden"
             { ...( inView
-                ? { whileInView: "show", viewport: { once: true, margin: "-60px" } }
+                ? { whileInView: "show", viewport: VIEWPORT_ONCE }
                 : { animate: "show" } ) }
         >
             { lines.map( ( line, li ) => (
