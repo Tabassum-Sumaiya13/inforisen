@@ -2,6 +2,7 @@
 
 A responsive, single-page marketing site for **Inforisen**, an SMM (social media marketing) panel. 
 
+Live: https://inforisen-five.vercel.app/ 
 
 ## Tech Stack
 
