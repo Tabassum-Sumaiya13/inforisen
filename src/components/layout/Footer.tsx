@@ -50,7 +50,7 @@ export function Footer ()
                     </div>
                     <div className="flex flex-col gap-3">
                         <p className="text-lg text-primary">Follow Us On Social Media</p>
-                        <ul className="flex gap-2">
+                        <ul className="flex flex-wrap gap-2">
                             { FOOTER_SOCIALS.map( ( s ) => (
                                 <li key={ s.id }>
                                     <a

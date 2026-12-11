@@ -67,5 +67,5 @@ export function Button ( {
     </button>
   );
 
-  return magnetic ? <Magnetic>{ el }</Magnetic> : el;
+  return magnetic ? <Magnetic className="max-w-full">{ el }</Magnetic> : el;
 }

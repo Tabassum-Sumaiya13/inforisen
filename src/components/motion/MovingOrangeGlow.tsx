@@ -32,7 +32,7 @@ const VARIANTS: Record<
     orbs: [
       {
         className:
-          "-left-[160px] top-0 h-[680px] w-[660px] rounded-full bg-radial from-primary/50 via-primary/18 to-transparent blur-3xl",
+          "-left-[160px] top-0 h-[320px] w-[320px] rounded-full bg-radial from-primary/50 via-primary/18 to-transparent blur-3xl lg:h-[680px] lg:w-[660px]",
         x: [0, 240, 80, 0],
         y: [-30, 90, -50, -30],
         scale: [0.9, 1.18, 0.95, 0.9],
@@ -40,7 +40,7 @@ const VARIANTS: Record<
       },
       {
         className:
-          "-right-[160px] top-0 h-[680px] w-[660px] rounded-full bg-radial from-primary/50 via-primary/18 to-transparent blur-3xl",
+          "-right-[160px] top-0 h-[320px] w-[320px] rounded-full bg-radial from-primary/50 via-primary/18 to-transparent blur-3xl lg:h-[680px] lg:w-[660px]",
         x: [0, -240, -80, 0],
         y: [40, -80, 50, 40],
         scale: [1.1, 0.88, 1.15, 1.1],
@@ -53,7 +53,7 @@ const VARIANTS: Record<
     orbs: [
       {
         className:
-          "-left-[260px] bottom-[-220px] size-[600px] rounded-full bg-primary/28 blur-[140px] [[data-theme=light]_&]:bg-primary/15",
+          "-left-[130px] bottom-[-120px] size-[300px] rounded-full bg-primary/28 blur-[70px] lg:-left-[260px] lg:bottom-[-220px] lg:size-[600px] lg:blur-[140px] [[data-theme=light]_&]:bg-primary/15",
         x: [0, 220, 60, 0],
         y: [0, -130, -30, 0],
         scale: [0.92, 1.18, 0.96, 0.92],
@@ -61,7 +61,7 @@ const VARIANTS: Record<
       },
       {
         className:
-          "-right-[260px] top-[60px] size-[600px] rounded-full bg-primary/28 blur-[140px] [[data-theme=light]_&]:bg-primary/15",
+          "-right-[130px] top-[60px] size-[300px] rounded-full bg-primary/28 blur-[70px] lg:-right-[260px] lg:size-[600px] lg:blur-[140px] [[data-theme=light]_&]:bg-primary/15",
         x: [0, -220, -60, 0],
         y: [0, 120, 30, 0],
         scale: [1.08, 0.9, 1.16, 1.08],
@@ -82,7 +82,7 @@ const VARIANTS: Record<
       // Left glow
       {
         className:
-          "absolute left-1/2 top-1/2 -ml-[900px] -mt-[390px] h-[780px] w-[900px] rounded-full pointer-events-none",
+          "absolute left-1/2 top-1/2 -ml-[300px] -mt-[150px] h-[300px] w-[320px] rounded-full pointer-events-none lg:-ml-[900px] lg:-mt-[390px] lg:h-[780px] lg:w-[900px]",
         style: {
           background:
             "radial-gradient(ellipse at 85% 50%, rgba(255,145,70,0.95) 0%, rgba(220,105,35,0.55) 40%, transparent 70%)",
@@ -97,7 +97,7 @@ const VARIANTS: Record<
       // Right glow
       {
         className:
-          "absolute left-1/2 top-1/2 ml-0 -mt-[390px] h-[780px] w-[900px] rounded-full pointer-events-none",
+          "absolute left-1/2 top-1/2 ml-0 -mt-[150px] h-[300px] w-[320px] rounded-full pointer-events-none lg:-mt-[390px] lg:h-[780px] lg:w-[900px]",
         style: {
           background:
             "radial-gradient(ellipse at 15% 50%, rgba(255,145,70,0.95) 0%, rgba(220,105,35,0.55) 40%, transparent 70%)",

@@ -173,7 +173,7 @@ export function HeroBackground() {
         {/* Background glow behind the earth (heartbeat pulse; earth rotates above it) */}
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute left-1/2 top-[87.6%] aspect-square w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,138,61,0.38)_0%,rgba(255,138,61,0.14)_42%,transparent_70%)] blur-[24px]"
+          className="pointer-events-none absolute left-1/2 top-[87.6%] aspect-square w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,138,61,0.38)_0%,rgba(255,138,61,0.14)_42%,transparent_70%)] blur-[12px] lg:blur-[24px]"
           animate={
             reduce
               ? undefined

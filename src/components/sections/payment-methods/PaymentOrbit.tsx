@@ -66,7 +66,7 @@ function OrbitLogo ( { logo, i, angle, reduce, onHover }: OrbitLogoProps )
                 transition={ { type: "spring", stiffness: 200, damping: 15, delay: i * 0.07 } }
             >
                 <motion.div
-                    className="grid aspect-square w-[clamp(2.5rem,5.714cqw,5rem)] place-items-center rounded-full bg-chip shadow-[-4px_-4px_10px_rgba(255,255,255,0.4)]"
+                    className="grid aspect-square w-[clamp(1.75rem,5.714cqw,5rem)] place-items-center rounded-full bg-chip shadow-[-4px_-4px_10px_rgba(255,255,255,0.4)]"
                     animate={ reduce ? undefined : { y: [ 0, -8, 0 ] } }
                     transition={ { duration: 4 + ( i % 3 ), repeat: Infinity, ease: "easeInOut", delay: i * 0.35 } }
                     whileHover={ reduce ? undefined : { scale: 1.1 } }
@@ -79,7 +79,7 @@ function OrbitLogo ( { logo, i, angle, reduce, onHover }: OrbitLogoProps )
                             src={ `/images/payment-methods/logos/${ logo.file }.png` }
                             alt={ logo.name }
                             fill
-                            sizes="160px"
+                            sizes="(min-width: 1024px) 160px, 48px"
                             className="object-contain"
                         />
                     </span>
@@ -88,7 +88,7 @@ function OrbitLogo ( { logo, i, angle, reduce, onHover }: OrbitLogoProps )
 
             <span
                 aria-hidden
-                className="glass pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-1 text-xs font-medium text-light opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                className="glass pointer-events-none absolute left-1/2 top-full mt-2 hidden -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-1 text-xs font-medium text-light opacity-0 transition-opacity duration-200 group-hover:opacity-100 lg:block"
             >
                 { logo.name }
             </span>

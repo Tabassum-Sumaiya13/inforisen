@@ -10,7 +10,7 @@ export function TestimonialCard({
   rating,
 }: Testimonial) {
   return (
-    <article className="group flex w-[85vw] max-w-[510px] shrink-0 flex-col gap-3 sm:w-[510px]">
+    <article className="group flex w-[78vw] max-w-[510px] shrink-0 flex-col gap-3 sm:w-[510px]">
       <div>
         <div className="card-hover flex flex-col gap-6 rounded-[20px] border border-line/60 bg-linear-to-b from-glass to-transparent px-6 py-8 sm:px-10 sm:py-10 lg:gap-4 lg:py-8">
           <div

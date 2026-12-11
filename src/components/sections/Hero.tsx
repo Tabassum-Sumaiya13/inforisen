@@ -18,7 +18,7 @@ export function Hero ()
   return (
     <section
       id="home"
-      className="relative min-h-[960px] overflow-hidden bg-page pb-16 pt-28 lg:pt-24"
+      className="relative min-h-0 overflow-hidden lg:min-h-[960px] bg-page pb-16 pt-28 lg:pt-24"
     >
       {/* dark mode: Figma background with rotateable Earth vector */ }
       <HeroBackground />

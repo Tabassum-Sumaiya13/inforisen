@@ -59,7 +59,7 @@ export function WhyChooseStage({ children }: WhyChooseStageProps) {
         className="pointer-events-none absolute -top-24 inset-x-0 bottom-0 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_100%)]"
       >
         <motion.div
-          className="absolute left-[18%] top-[20%] h-[360px] w-[520px] rounded-full bg-radial from-primary/25 via-primary-deep/10 to-transparent blur-3xl [[data-theme=light]_&]:opacity-65"
+          className="absolute left-[18%] top-[20%] h-[220px] w-[300px] rounded-full bg-radial from-primary/25 lg:h-[360px] lg:w-[520px] via-primary-deep/10 to-transparent blur-3xl [[data-theme=light]_&]:opacity-65"
           animate={
             reduce
               ? undefined
@@ -72,7 +72,7 @@ export function WhyChooseStage({ children }: WhyChooseStageProps) {
           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
-          className="absolute bottom-[8%] right-[14%] h-[340px] w-[500px] rounded-full bg-radial from-primary-deep/20 via-primary/10 to-transparent blur-3xl [[data-theme=light]_&]:opacity-60"
+          className="absolute bottom-[8%] right-[14%] h-[200px] w-[290px] rounded-full bg-radial from-primary-deep/20 lg:h-[340px] lg:w-[500px] via-primary/10 to-transparent blur-3xl [[data-theme=light]_&]:opacity-60"
           animate={
             reduce
               ? undefined
@@ -87,7 +87,7 @@ export function WhyChooseStage({ children }: WhyChooseStageProps) {
 
         {!reduce && (
           <motion.div
-            className="absolute left-1/2 top-1/2 h-[380px] w-[580px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-primary/30 via-primary-deep/12 to-transparent blur-3xl will-change-transform [[data-theme=light]_&]:from-primary/20"
+            className="absolute left-1/2 top-1/2 h-[220px] w-[320px] -translate-x-1/2 lg:h-[380px] lg:w-[580px] -translate-y-1/2 rounded-full bg-radial from-primary/30 via-primary-deep/12 to-transparent blur-3xl will-change-transform [[data-theme=light]_&]:from-primary/20"
             style={{
               x: sgx,
               y: sgy,

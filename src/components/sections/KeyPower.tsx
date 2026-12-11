@@ -32,7 +32,7 @@ export function KeyPower() {
           <Button
             href={c.cta.href}
             iconAfter={<ArrowUpRight size={16} />}
-            className="px-7"
+            className="max-w-full px-4 text-sm sm:px-7 sm:text-base"
           >
             {c.cta.label}
           </Button>

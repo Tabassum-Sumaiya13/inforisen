@@ -65,7 +65,7 @@ export function AmbientPointerGlow() {
       >
         {/* Top-left ambient drifting orb */}
         <motion.div
-          className="absolute -left-48 top-[12%] h-[520px] w-[520px] rounded-full bg-radial from-primary/14 via-primary-deep/5 to-transparent blur-3xl [[data-theme=light]_&]:from-primary/10"
+          className="absolute -left-24 top-[12%] h-[240px] w-[240px] rounded-full bg-radial from-primary/14 via-primary-deep/5 to-transparent blur-3xl lg:-left-48 lg:h-[520px] lg:w-[520px] [[data-theme=light]_&]:from-primary/10"
           style={reduce ? undefined : { y: leftOrbY }}
           animate={
             reduce
@@ -80,7 +80,7 @@ export function AmbientPointerGlow() {
 
         {/* Bottom-right ambient drifting orb */}
         <motion.div
-          className="absolute -right-48 bottom-[10%] h-[560px] w-[560px] rounded-full bg-radial from-primary-deep/14 via-primary/5 to-transparent blur-3xl [[data-theme=light]_&]:from-primary/10"
+          className="absolute -right-24 bottom-[10%] h-[260px] w-[260px] rounded-full bg-radial from-primary-deep/14 via-primary/5 to-transparent blur-3xl lg:-right-48 lg:h-[560px] lg:w-[560px] [[data-theme=light]_&]:from-primary/10"
           style={reduce ? undefined : { y: rightOrbY }}
           animate={
             reduce

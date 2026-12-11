@@ -82,7 +82,7 @@ function ScrollStackCard({
         delay: (index % 2) * STAGGER_DELAY,
         ease: EASE_OUT_EXPO,
       }}
-      className="h-full will-change-transform"
+      className="h-full w-[78vw] max-w-[320px] shrink-0 snap-start will-change-transform md:w-auto md:max-w-none md:snap-align-none"
     >
       <Spotlight className="h-full rounded-[20px]">
         <KeyPowerCard item={item} inverted={index % 3 === 1} />
@@ -110,7 +110,7 @@ export function KeyPowerGrid({
   return (
     <ul
       ref={gridRef}
-      className="grid w-full gap-[30px] md:grid-cols-2 lg:grid-cols-3"
+      className="-ml-5 flex w-[calc(100%+2.5rem)] snap-x snap-mandatory gap-5 overflow-x-auto px-5 pt-3 pb-10 -mb-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:ml-0 md:mb-0 md:grid md:w-full md:grid-cols-2 md:gap-[30px] md:overflow-visible md:px-0 md:pt-0 md:pb-0 md:snap-none lg:grid-cols-3"
     >
       {items.map((item, i) => (
         <ScrollStackCard

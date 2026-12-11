@@ -352,8 +352,8 @@ export function HeroVisual ()
             aria-hidden
             className="absolute inset-x-[3%] top-1/2 h-[72px] -translate-y-1/2 bg-primary opacity-25 blur-[10px]"
           />
-          <div className="relative flex items-center justify-center rounded-[20px] bg-glass px-7 py-5 backdrop-blur-l">
-            <span className="font-inter text-[50px] font-bold leading-none tracking-[0.02em] text-[#F7F2F2]">
+          <div className="relative flex items-center justify-center rounded-[20px] bg-glass px-2 py-2 backdrop-blur-l sm:px-7 sm:py-5">
+            <span className="font-inter text-[15px] font-bold sm:text-[28px] md:text-[38px] lg:text-[50px] leading-none tracking-[0.02em] text-[#F7F2F2]">
               Inforisen
             </span>
           </div>

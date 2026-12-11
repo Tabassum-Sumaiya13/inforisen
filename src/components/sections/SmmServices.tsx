@@ -152,7 +152,7 @@ export function SmmServices ()
                                                 onClick={ () => setActive( i ) }
                                                 onKeyDown={ ( e ) => onKeyDown( e, i ) }
                                                 className={ cn(
-                                                    "relative flex h-14 min-w-[150px] flex-1 items-center justify-center gap-2 rounded-xl border px-4 text-base font-semibold lg:min-w-0 lg:px-6",
+                                                    "relative flex h-14 min-w-[128px] flex-1 items-center justify-center gap-2 rounded-xl border px-2 text-sm font-semibold sm:min-w-[150px] sm:px-4 sm:text-base lg:min-w-0 lg:px-6",
                                                     "transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                                                     isActive
                                                         ? "border-transparent text-[#F7F2F2]"
@@ -257,7 +257,7 @@ export function SmmServices ()
                                             </motion.p>
                                         </div>
                                         <motion.div variants={ textItem }>
-                                            <Button href="#pricing" magnetic iconAfter={ <ArrowUpRight size={ 16 } aria-hidden className="relative" /> }>
+                                            <Button href="#pricing" magnetic className="max-w-full px-4 text-sm sm:px-6 sm:text-base" iconAfter={ <ArrowUpRight size={ 16 } aria-hidden className="relative" /> }>
                                                 Our { current.name } Service
                                             </Button>
                                         </motion.div>
@@ -273,7 +273,7 @@ export function SmmServices ()
                         href="#pricing"
                         magnetic
                         iconAfter={ <ArrowUpRight size={ 16 } aria-hidden className="relative" /> }
-                        className="w-[298px] max-w-full"
+                        className="w-[298px] max-w-full px-4 text-sm sm:px-6 sm:text-base"
                     >
                         View More Services &amp; Prices
                     </Button>

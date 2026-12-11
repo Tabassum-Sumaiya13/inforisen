@@ -84,7 +84,7 @@ export function AdvantageCarousel ( { items, label }: AdvantageCarouselProps )
                     type="button"
                     aria-label="Previous"
                     onClick={ () => go( -1 ) }
-                    className="-m-2 p-2 text-light transition-colors hover:text-primary focus-visible:text-primary"
+                    className="-m-4 p-4 text-light transition-colors hover:text-primary focus-visible:text-primary sm:-m-2 sm:p-2"
                 >
                     <ChevronLeft size={ 14 } aria-hidden />
                 </button>
@@ -93,7 +93,7 @@ export function AdvantageCarousel ( { items, label }: AdvantageCarouselProps )
                     type="button"
                     aria-label="Next"
                     onClick={ () => go( 1 ) }
-                    className="-m-2 p-2 text-primary transition-colors hover:text-light focus-visible:text-light"
+                    className="-m-4 p-4 text-primary transition-colors hover:text-light focus-visible:text-light sm:-m-2 sm:p-2"
                 >
                     <ChevronRight size={ 14 } aria-hidden />
                 </button>

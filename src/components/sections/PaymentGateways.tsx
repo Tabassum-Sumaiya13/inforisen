@@ -20,7 +20,7 @@ type PanelProps = {
 function GatewayPanel({ label, logos, cols, badge }: PanelProps) {
   return (
     <Reveal>
-      <div className="relative rounded-[20px] border-2 border-primary p-5 lg:p-10">
+      <div className="relative rounded-[20px] border-2 border-primary p-5 pt-16 lg:p-10">
         <div className="absolute -top-[43px] left-5 flex items-center rounded-2xl bg-page px-3 lg:left-[70px]">
           {badge}
         </div>
