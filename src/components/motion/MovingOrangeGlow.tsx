@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import {
   motion,
   useReducedMotion,
@@ -13,6 +13,9 @@ export type GlowVariant = "sides" | "edges" | "center" | "right" | "corners";
 
 type OrbSpec = {
   className: string;
+  /** Inline background/filter/opacity. Use this for gradients instead of
+   *  Tailwind arbitrary classes, which can silently fail to generate. */
+  style?: CSSProperties;
   x: number[];
   y: number[];
   scale: number[];
@@ -66,16 +69,45 @@ const VARIANTS: Record<
       },
     ],
   },
-  // KeyPower section: wide central warm glow behind the 9 cards
+  // KeyPower section glow: two side orbs whose bright edges face the
+  // centre with a dark gap between them. Positioning uses margins
+  // (-ml/-mt), not translate classes, because Framer Motion's x/y
+  // animation would overwrite Tailwind translate utilities. Gradient,
+  // blur and opacity live in `style` so nothing depends on Tailwind
+  // arbitrary-class generation. The section is `isolate` and its
+  // content `relative z-10`; this layer sits at -z-10 behind it.
   center: {
+    wrapperClass: "-z-10",
     orbs: [
+      // Left glow
       {
         className:
-          "left-1/2 top-1/2 h-[72%] w-[76%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-primary/32 via-primary/12 to-transparent blur-3xl",
-        x: [-160, 180, -80, -160],
-        y: [-90, 110, -50, -90],
-        scale: [0.92, 1.14, 0.96, 0.92],
-        duration: 9,
+          "absolute left-1/2 top-1/2 -ml-[900px] -mt-[390px] h-[780px] w-[900px] rounded-full pointer-events-none",
+        style: {
+          background:
+            "radial-gradient(ellipse at 85% 50%, rgba(255,145,70,0.95) 0%, rgba(220,105,35,0.55) 40%, transparent 70%)",
+          filter: "blur(90px)",
+          opacity: 0.85,
+        },
+        x: [-40, 25, -15, -40],
+        y: [-20, 30, -10, -20],
+        scale: [0.96, 1.05, 0.98, 0.96],
+        duration: 45,
+      },
+      // Right glow
+      {
+        className:
+          "absolute left-1/2 top-1/2 ml-0 -mt-[390px] h-[780px] w-[900px] rounded-full pointer-events-none",
+        style: {
+          background:
+            "radial-gradient(ellipse at 15% 50%, rgba(255,145,70,0.95) 0%, rgba(220,105,35,0.55) 40%, transparent 70%)",
+          filter: "blur(90px)",
+          opacity: 0.85,
+        },
+        x: [40, -25, 15, 40],
+        y: [20, -30, 10, 20],
+        scale: [0.96, 1.05, 0.98, 0.96],
+        duration: 45,
       },
     ],
   },
@@ -150,6 +182,7 @@ export function MovingOrangeGlow({
           <motion.span
             key={i}
             className={cn("absolute will-change-transform", orb.className)}
+            style={orb.style}
             animate={
               reduce
                 ? undefined

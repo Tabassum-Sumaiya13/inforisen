@@ -12,11 +12,11 @@ export function KeyPower() {
     <section
       id="key-power"
       aria-labelledby="key-power-title"
-      className="relative overflow-hidden bg-page py-12 lg:py-20"
+      className="relative isolate overflow-hidden bg-page py-12 lg:py-20"
     >
       {/* moving orange glow behind the cards */}
       <MovingOrangeGlow variant="center" />
-      <Container className="relative flex flex-col items-center gap-12 lg:gap-[60px]">
+      <Container className="relative z-10 flex flex-col items-center gap-12 lg:gap-[60px]">
         <SectionHeading
           tag={c.tag}
           id="key-power-title"

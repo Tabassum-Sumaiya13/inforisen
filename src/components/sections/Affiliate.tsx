@@ -18,7 +18,13 @@ export function Affiliate() {
     >
       <MovingOrangeGlow variant="right" />
       <AffiliateGridBg />
-      <Container className="relative grid items-center gap-12 lg:grid-cols-[minmax(0,520px)_minmax(0,557px)] lg:justify-between lg:gap-12">
+      {/* Fade the grid/glow into the black section above so the top
+          edge blends instead of ending in a hard seam */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-[200px] bg-gradient-to-b from-page via-page/60 to-transparent lg:h-[240px]"
+      />
+      <Container className="relative z-10 grid items-center gap-12 lg:grid-cols-[minmax(0,520px)_minmax(0,557px)] lg:justify-between lg:gap-12">
         <div className="flex flex-col items-start gap-8">
           <Reveal className="flex flex-col items-start gap-2">
             <Sparkles />

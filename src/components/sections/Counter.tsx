@@ -1,14 +1,5 @@
-import
-{
-    ArrowUpRight,
-    ClipboardCheck,
-    PackageCheck,
-    Settings,
-    Ticket,
-    Users,
-    UsersRound,
-    type LucideIcon,
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CountUp } from "@/components/ui/CountUp";
@@ -18,13 +9,15 @@ import { Spotlight } from "@/components/motion/Spotlight";
 import { STAGGER_DELAY } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
-const STATS: { label: string; value: number; icon: LucideIcon }[] = [
-    { label: "Total Active Users", value: 13485, icon: Users },
-    { label: "Total Services", value: 4298, icon: Settings },
-    { label: "Total Users", value: 13590, icon: UsersRound },
-    { label: "Total Orders", value: 1390199, icon: ClipboardCheck },
-    { label: "Total Completed Orders", value: 1109869, icon: PackageCheck },
-    { label: "Total Ticket", value: 10561, icon: Ticket },
+// Icons are the Figma exports in public/icons/ (orange #FF8A3D baked in);
+// the first frame is 62 x 50, the rest are 50 x 50.
+const STATS: { label: string; value: number; icon: string; width: number; height: number }[] = [
+    { label: "Total Active Users", value: 13485, icon: "/icons/active-users.svg", width: 62, height: 50 },
+    { label: "Total Services", value: 4298, icon: "/icons/services.svg", width: 50, height: 50 },
+    { label: "Total Users", value: 13590, icon: "/icons/total-users.svg", width: 50, height: 50 },
+    { label: "Total Orders", value: 1390199, icon: "/icons/orders.svg", width: 50, height: 50 },
+    { label: "Total Completed Orders", value: 1109869, icon: "/icons/complete-orders.svg", width: 50, height: 50 },
+    { label: "Total Ticket", value: 10561, icon: "/icons/ticket.svg", width: 50, height: 50 },
 ];
 
 /** Figma: 1920 x 672. Cards 327 x 186, gap 31, radius 12. Orange corner alternates right / left. */
@@ -37,7 +30,7 @@ export function Counter ()
 
             <Container className="relative flex flex-col items-center gap-[60px]">
                 <div className="flex w-full flex-wrap justify-center gap-[31px]">
-                    { STATS.map( ( { label, value, icon: Icon }, i ) => (
+                    { STATS.map( ( { label, value, icon, width, height }, i ) => (
                         <Reveal
                             key={ label }
                             delay={ ( i % 4 ) * STAGGER_DELAY + Math.floor( i / 4 ) * STAGGER_DELAY }
@@ -51,10 +44,14 @@ export function Counter ()
                                         i % 2 === 1 && "bg-linear-to-bl",
                                     ) }
                                 >
-                                    <Icon
+                                    <Image
+                                        src={ icon }
+                                        alt=""
                                         aria-hidden
-                                        strokeWidth={ 1.5 }
-                                        className="size-[50px] text-primary transition-transform duration-300 group-hover:scale-110"
+                                        width={ width }
+                                        height={ height }
+                                        unoptimized
+                                        className="transition-transform duration-300 group-hover:scale-110"
                                     />
                                     <div className="flex flex-col items-center gap-1 text-center">
                                         <p className="text-sm font-medium leading-[1.3] text-body">{ label }</p>

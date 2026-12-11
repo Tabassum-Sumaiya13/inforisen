@@ -424,7 +424,7 @@ Method: parsed `home-structure.json` (Figma export: 1945 elements, per-section f
 
 - **Broken/case-mismatched images** (see audit above): rename `public/images/services/facebook-badge.png.png` → `facebook-badge.png` (currently 404s everywhere, breaking the Facebook tab image), and align case for `Bg-gradient.svg` → `bg-gradient.svg` and `zin-min-Khant.png` → `zin-min-khant.png` before deploying to a case-sensitive host.
 - **Button texture** (Figma plus-lighter image) is replaced by an SVG noise grain made in code. `Vector.png` in `public/images/hero/` is not the button texture; its purpose is still unknown.
-- **Counter icons** are Lucide stand-ins (`Users`, `Settings`, `UsersRound`, `ClipboardCheck`, `PackageCheck`, `Ticket`). Exact Figma icons can be exported as SVG (frames `001-technical-support-1`, `002-clipboard-1`, `003-package-1`, `004-ticket-1`, and the two `user` frames).
+- **Counter icons** are the exact Figma exports in `public/icons/` (`active-users.svg` 62x50, `services.svg`, `total-users.svg`, `orders.svg`, `complete-orders.svg`, `ticket.svg` — all 50x50, orange `#FF8A3D` baked in), rendered with `next/image` + `unoptimized` in `Counter.tsx`. (Frames: `001-technical-support-1`, `002-clipboard-1`, `003-package-1`, `004-ticket-1`, and the two `user` frames.)
 - **Light theme** is our own palette. Figma only has dark. The dark hero image is hidden in light mode.
 - **SMM Services**: only Facebook has Figma copy and art. Other platforms share the scene and swap the badge and text.
 - **Estimated values**: panel badge position, Counter side-glow strength, card gradient stops. Compare with Figma and tune.

@@ -51,13 +51,15 @@ function ScrollStackCard({
   const row = Math.floor(index / 3);
   const col = index % 3;
 
-  // Row-by-row scroll windows with left-to-right column stagger
-  const start = row * 0.24 + col * 0.045;
-  const end = Math.min(1, start + 0.22);
+  // Row-by-row scroll windows with left-to-right column stagger.
+  // Short windows + small travel/scale so cards reach full colour and
+  // opacity quickly instead of sitting faded/washed for a long scroll.
+  const start = row * 0.2 + col * 0.04;
+  const end = Math.min(1, start + 0.16);
 
   const opacity = useTransform(progress, [start, end], [0, 1]);
-  const scale = useTransform(progress, [start, end], [0.94, 1]);
-  const y = useTransform(progress, [start, end], [52 + row * 10, 0]);
+  const scale = useTransform(progress, [start, end], [0.97, 1]);
+  const y = useTransform(progress, [start, end], [32 + row * 8, 0]);
 
   return (
     <motion.li

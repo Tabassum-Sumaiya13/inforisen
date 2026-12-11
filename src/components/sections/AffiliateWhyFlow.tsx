@@ -91,6 +91,14 @@ export function AffiliateWhyFlow({ children }: { children: ReactNode }) {
         className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_75%_55%_at_50%_75%,color-mix(in_srgb,var(--primary)_14%,transparent),transparent_75%)] [[data-theme=light]_&]:block"
       />
 
+      {/* Blend the top edge into the black section above (SocialMedia):
+          the rays image is already part-visible at the wrapper top, so
+          without this fade it ends in a hard horizontal seam. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-[220px] bg-gradient-to-b from-page via-page/55 to-transparent lg:h-[280px]"
+      />
+
       <div className="relative">{children}</div>
     </div>
   );

@@ -125,9 +125,13 @@ export function FeedbackSlider({
     >
       <div
         className={cn(
-          "flex flex-col justify-center gap-10 lg:gap-[60px]",
-          pinned &&
-            "sticky top-[88px] h-[calc(100dvh-88px)] overflow-hidden",
+          // Compact gaps on desktop: heading + cards + progress must fit
+          // inside the pinned viewport (100dvh - 88px) on short laptops,
+          // otherwise justify-center + fixed height clips top and bottom.
+          "flex flex-col justify-center gap-10 lg:gap-8",
+          // min-h (not fixed h + overflow-hidden) so content taller than
+          // a short viewport grows the box instead of being cut off.
+          pinned && "sticky top-[88px] min-h-[calc(100dvh-88px)]",
         )}
       >
         {heading}
