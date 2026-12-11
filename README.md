@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Inforisen — SMM Panel Landing Page
+
+A responsive, single-page marketing site for **Inforisen**, an SMM (social media marketing) panel. 
+
+
+## Tech Stack
+
+| Technology | Version | Purpose |
+| --- | --- | --- |
+| Next.js (App Router) | 16.5.1 | React framework, routing, build |
+| React / React DOM | 19.3.1 | UI library |
+| TypeScript | 5.x | Static typing (strict mode) |
+| Tailwind CSS | 4.3.3 | Utility-first styling, CSS-first config |
+| Framer Motion | 15.x | Animation and scroll effects |
+| Lenis | 1.3.x | Smooth scrolling |
+| Lucide React | 1.x | Icons |
+| clsx + tailwind-merge | 2.x / 3.x | Safe class-name composition (`cn()`) |
+| ESLint | 10.x | Linting (`eslint-config-next`) |
+
+
+## Project Structure
+
+```text
+inforisen/
+├── public/
+│   ├── icons/                 # Theme-toggle art, lock icon
+│   └── images/                # Section imagery (hero, services, payments, …)
+├── src/
+│   ├── app/
+│   │   ├── globals.css        # Tailwind v4 theme, colour tokens, global styles
+│   │   ├── layout.tsx         # Root layout: fonts, metadata, theme init script
+│   │   └── page.tsx           # Home page — section order only
+│   ├── components/
+│   │   ├── layout/            # Header, Footer, ThemeToggle
+│   │   ├── motion/            # FloatingStars, Magnetic, SmoothScroll, …
+│   │   ├── sections/          # One component per page section (+ subfolders)
+│   │   ├── social-media/      # Shared accordion used by two sections
+│   │   └── ui/                # Button, Tag, Container, SectionHeading, …
+│   ├── data/                  # Typed content data (copy, lists, asset paths)
+│   ├── hooks/                 # useActiveSection
+│   └── lib/                   # cn(), site constants (nav links)
+├── home-structure.json        # Figma structure export used as design reference
+├── next.config.ts
+├── tsconfig.json
+├── eslint.config.mjs
+└── package.json
+├── design-spec.md` (detailed Figma measurements and section states) - maintainer reference 
+```
+## Prerequisites
+
+- **Node.js** — tested locally with v24.18.0 (use a current LTS release)
+- **npm** — tested locally with 11.16.0
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# 1. Clone the repository
+git clone https://github.com/Tabassum-Sumaiya13/inforisen.git
+cd inforisen
+
+# 2. Install dependencies
+npm install
+
+# 3. Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser. The page hot-reloads as you edit files under `src/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Configuration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Next.js Config
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`next.config.ts` enables:
+
+- `cacheComponents` (Cache Components)
+- `partialPrefetching`
+- A Turbopack CSS loader rule for Tailwind (`@tailwindcss/turbopack`)
+
+
+
+## Deployment
+
+The site is a standard Next.js production build with no environment variables, so it can be deployed to Vercel or any Node.js host:
+
+```bash
+npm run build   # build command
+npm run start   # start command (serves on port 3000 by default)
+```
+
