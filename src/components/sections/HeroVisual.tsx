@@ -62,7 +62,7 @@ export function HeroVisual ()
   const cardDepth = useDepth( sx, sy, 18 );
 
   return (
-    <div className="relative mx-auto aspect-[730/754] w-full max-w-[730px]">
+    <div className="pointer-events-none relative mx-auto aspect-[730/754] w-full max-w-[730px]">
       {/* 1 & 2. Unified Glowing Orange Orbit (glow + spinning ring locked together) */ }
       <motion.div
         aria-hidden
@@ -193,7 +193,7 @@ export function HeroVisual ()
 
       {/* 6. social bar (542 x 128 at 152, 626) */ }
       <motion.div
-        className="absolute flex items-center justify-between rounded-[20px] bg-glass px-[5.9%]"
+        className="pointer-events-auto absolute flex items-center justify-between rounded-[20px] bg-glass px-[5.9%]"
         style={ {
           left: "20.82%",
           top: "83.02%",
@@ -233,7 +233,7 @@ export function HeroVisual ()
 
       {/* 7. logo card (319 x 68 at 274, 578) + glow */ }
       <motion.div
-        className="absolute"
+        className="pointer-events-auto absolute"
         style={ {
           left: "37.53%",
           top: "76.66%",

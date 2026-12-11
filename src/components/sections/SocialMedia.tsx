@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -7,6 +6,7 @@ import { Sparkles } from "@/components/ui/Sparkles";
 import { Tag } from "@/components/ui/Tag";
 import { socialMediaContent as c } from "@/data/social-media";
 import { BenefitAccordion } from "../social-media/BenefitAccordion";
+import { WaveLinesBg } from "../social-media/WaveLinesBg";
 
 export function SocialMedia ()
 {
@@ -16,10 +16,8 @@ export function SocialMedia ()
             aria-labelledby="social-media-title"
             className="relative overflow-hidden bg-page py-12 lg:py-[173px]"
         >
-            {/* SVG carries its own opacity (0.12) — a second opacity here would fade it to near-invisible */}
-            <div aria-hidden className="pointer-events-none absolute inset-0">
-                <Image src={ c.wave.src } alt="" fill unoptimized sizes="100vw" className="object-cover object-center" />
-            </div>
+            {/* Animated movable wave lines */}
+            <WaveLinesBg />
 
             <Container className="relative grid items-start gap-12 lg:grid-cols-[minmax(0,520px)_minmax(0,685px)] lg:justify-between lg:gap-[30px]">
                 <div className="flex flex-col items-start gap-8">

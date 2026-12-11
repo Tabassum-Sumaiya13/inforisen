@@ -1,148 +1,202 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import type { ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import {
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import type { Testimonial } from "@/data/client-feedback";
 import { Container } from "@/components/ui/Container";
+import { SCROLL_SPRING } from "@/lib/motion";
+import { cn } from "@/lib/cn";
 import { TestimonialCard } from "./TestimonialCard";
 
-const TICKS = [ 1, 2, 3, 4, 5 ].map( ( n ) => ( n / 6 ) * 100 );
-const AUTOPLAY_MS = 4500;
-const RESUME_MS = 6000;
-const GAP = 30; // matches gap-[30px] below
+const TICKS = [1, 2, 3, 4, 5].map((n) => (n / 6) * 100);
+const LG = "(min-width: 1024px)";
+
+function useLg() {
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia(LG);
+      m.addEventListener("change", cb);
+      return () => m.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(LG).matches,
+    () => false,
+  );
+}
 
 /**
- * Full-bleed scroll-snap row + scrub bar (1400 x 20) bound to the scroll position.
- * Auto-advances one card at a time and loops. Pauses on hover/focus/user scroll,
- * when off-screen, and for reduced-motion users (no auto-move at all then).
+ * Sticky scroll-pinned testimonial carousel on desktop:
+ * vertical page scroll locks the section in place until the cards glide
+ * horizontally across all comments and the gradient progress bar completes 0 -> 100%.
+ * On mobile/tablet or reduced-motion, falls back to standard horizontal swipe.
  */
-export function FeedbackSlider ( { items, label }: { items: Testimonial[]; label: string } )
-{
-    const ref = useRef<HTMLDivElement>( null );
-    const reduce = useReducedMotion();
-    const inView = useInView( ref, { margin: "-60px" } );
-    const [ progress, setProgress ] = useState( 0.5 );
-    const [ hovered, setHovered ] = useState( false );
-    const [ focused, setFocused ] = useState( false );
-    const [ userPaused, setUserPaused ] = useState( false );
-    const resumeRef = useRef<number | undefined>( undefined );
-    const paused = hovered || focused || userPaused;
+export function FeedbackSlider({
+  items,
+  label,
+  heading,
+}: {
+  items: Testimonial[];
+  label: string;
+  heading: ReactNode;
+}) {
+  const reduce = useReducedMotion();
+  const isLg = useLg();
+  const pinned = isLg && !reduce;
 
-    const update = useCallback( () =>
-    {
-        const el = ref.current;
-        if ( !el ) return;
-        const max = el.scrollWidth - el.clientWidth;
-        setProgress( max > 0 ? el.scrollLeft / max : 0 );
-    }, [] );
+  const trackRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
 
-    useEffect( () =>
-    {
-        const el = ref.current;
-        if ( !el ) return;
-        if ( window.matchMedia( "(min-width: 1024px)" ).matches )
-        {
-            el.scrollLeft = ( el.scrollWidth - el.clientWidth ) / 2;
-        }
-        update();
-    }, [ update ] );
+  const [percent, setPercent] = useState(0);
+  const [maxShift, setMaxShift] = useState(0);
 
-    /** Stop auto-move after the user scrolls/scrubs, then resume after a quiet period. */
-    const markInteraction = useCallback( () =>
-    {
-        setUserPaused( true );
-        window.clearTimeout( resumeRef.current );
-        resumeRef.current = window.setTimeout( () => setUserPaused( false ), RESUME_MS );
-    }, [] );
+  // Desktop: vertical scroll progress across the 300vh sticky track
+  const { scrollYProgress: rawPin } = useScroll({
+    target: trackRef,
+    offset: ["start 88px", "end end"],
+  });
+  const mappedPin = useTransform(rawPin, [0, 0.05, 0.9, 1], [0, 0, 1, 1]);
+  const pinProgress = useSpring(mappedPin, SCROLL_SPRING);
 
-    useEffect( () => () => window.clearTimeout( resumeRef.current ), [] );
+  // Mobile/reduced-motion: native horizontal scroll progress
+  const mobileProgress = useMotionValue(0);
+  const activeProgress = pinned ? pinProgress : mobileProgress;
 
-    useEffect( () =>
-    {
-        if ( reduce || paused || !inView ) return;
-        const id = window.setInterval( () =>
-        {
-            const el = ref.current;
-            if ( !el || document.hidden ) return;
-            const first = el.firstElementChild as HTMLElement | null;
-            const step = ( first?.getBoundingClientRect().width ?? 0 ) + GAP;
-            const max = el.scrollWidth - el.clientWidth;
-            if ( step <= 0 || max <= 0 ) return;
-            if ( el.scrollLeft >= max - step / 2 )
-            {
-                el.scrollTo( { left: 0, behavior: "smooth" } );
-            } else
-            {
-                el.scrollBy( { left: step, behavior: "smooth" } );
-            }
-        }, AUTOPLAY_MS );
-        return () => window.clearInterval( id );
-    }, [ reduce, paused, inView ] );
+  const x = useTransform(pinProgress, (p) => -p * maxShift);
+  const fillWidth = useTransform(
+    activeProgress,
+    (p) => `calc((100% - 20px) * ${p} + 10px)`,
+  );
+  const knobLeft = useTransform(
+    activeProgress,
+    (p) => `calc((100% - 20px) * ${p})`,
+  );
 
-    const scrubTo = ( value: number ) =>
-    {
-        const el = ref.current;
-        if ( !el ) return;
-        markInteraction();
-        el.scrollLeft = ( value / 100 ) * ( el.scrollWidth - el.clientWidth );
+  // Measure horizontal travel distance when pinned
+  useEffect(() => {
+    const vp = viewportRef.current;
+    const row = rowRef.current;
+    if (!vp || !row) return;
+
+    const measure = () => {
+      setMaxShift(Math.max(0, row.scrollWidth - vp.clientWidth));
     };
+    measure();
 
-    return (
+    const ro = new ResizeObserver(measure);
+    ro.observe(vp);
+    ro.observe(row);
+    return () => ro.disconnect();
+  }, [pinned]);
+
+  useMotionValueEvent(pinProgress, "change", (v) => {
+    if (!pinned) return;
+    setPercent(Math.round(Math.max(0, Math.min(1, v)) * 100));
+  });
+
+  const syncMobileScroll = useCallback(() => {
+    if (pinned) return;
+    const vp = viewportRef.current;
+    if (!vp) return;
+    const max = vp.scrollWidth - vp.clientWidth;
+    const ratio = max > 0 ? Math.max(0, Math.min(1, vp.scrollLeft / max)) : 0;
+    mobileProgress.set(ratio);
+    setPercent(Math.round(ratio * 100));
+  }, [mobileProgress, pinned]);
+
+  return (
+    <div
+      ref={trackRef}
+      className={cn("relative w-full", pinned ? "h-[300vh]" : "py-10")}
+    >
+      <div
+        className={cn(
+          "flex flex-col justify-center gap-10 lg:gap-[60px]",
+          pinned &&
+            "sticky top-[88px] h-[calc(100dvh-88px)] overflow-hidden",
+        )}
+      >
+        {heading}
+
         <div
-            className="flex flex-col gap-10 lg:gap-[60px]"
-            onMouseEnter={ () => setHovered( true ) }
-            onMouseLeave={ () => setHovered( false ) }
-            onFocus={ () => setFocused( true ) }
-            onBlur={ () => setFocused( false ) }
+          ref={viewportRef}
+          role="group"
+          aria-roledescription="carousel"
+          aria-label={label}
+          onScroll={syncMobileScroll}
+          className={cn(
+            "w-full [scrollbar-width:none] lg:[mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)] [&::-webkit-scrollbar]:hidden",
+            pinned ? "overflow-hidden" : "overflow-x-auto",
+          )}
         >
-            <div
-                ref={ ref }
-                role="group"
-                aria-roledescription="carousel"
-                aria-label={ label }
-                onScroll={ update }
-                onPointerDown={ markInteraction }
-                onTouchStart={ markInteraction }
-                className="flex snap-x snap-mandatory gap-[30px] overflow-x-auto px-5 [scrollbar-width:none] lg:[mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)] [&::-webkit-scrollbar]:hidden"
-            >
-                { items.map( ( item ) => (
-                    <TestimonialCard key={ item.id } { ...item } />
-                ) ) }
-            </div>
-
-            <Container>
-                <div className="relative h-5">
-                    <input
-                        type="range"
-                        min={ 0 }
-                        max={ 100 }
-                        step={ 1 }
-                        value={ Math.round( progress * 100 ) }
-                        onChange={ ( e ) => scrubTo( Number( e.target.value ) ) }
-                        aria-label="Scroll testimonials"
-                        className="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
-                    />
-                    <div aria-hidden className="absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 rounded-full bg-glass" />
-                    <div
-                        aria-hidden
-                        className="absolute left-0 top-1/2 h-2 -translate-y-1/2 rounded-full bg-linear-to-r from-emerald-300 via-primary to-amber-200"
-                        style={ { width: `calc((100% - 20px) * ${ progress } + 10px)` } }
-                    />
-                    { TICKS.map( ( left ) => (
-                        <span
-                            key={ left }
-                            aria-hidden
-                            className="absolute top-0.5 h-[18px] w-px bg-light/50"
-                            style={ { left: `${ left }%` } }
-                        />
-                    ) ) }
-                    <span
-                        aria-hidden
-                        className="absolute top-0 size-5 rounded-full border-2 border-primary-deep bg-page peer-focus-visible:ring-2 peer-focus-visible:ring-primary"
-                        style={ { left: `calc((100% - 20px) * ${ progress })` } }
-                    />
-                </div>
-            </Container>
+          <motion.div
+            ref={rowRef}
+            style={pinned ? { x } : undefined}
+            className="flex w-max gap-[30px] px-5 lg:px-[18vw]"
+          >
+            {items.map((item) => (
+              <TestimonialCard key={item.id} {...item} />
+            ))}
+          </motion.div>
         </div>
-    );
+
+        <Container>
+          <div
+            role="progressbar"
+            aria-label="Testimonials horizontal scroll progress"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={percent}
+            className="pointer-events-none relative h-5"
+          >
+            {/* Base track */}
+            <div
+              aria-hidden
+              className="absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 rounded-full bg-glass"
+            />
+
+            {/* Glowing gradient progress fill driven by scroll */}
+            <motion.div
+              aria-hidden
+              className="absolute left-0 top-1/2 h-2 -translate-y-1/2 rounded-full bg-linear-to-r from-emerald-300 via-amber-200 to-primary shadow-[0_0_14px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
+              style={{ width: fillWidth }}
+            />
+
+            {/* Track segment ticks */}
+            {TICKS.map((left) => (
+              <span
+                key={left}
+                aria-hidden
+                className="absolute top-0.5 h-[18px] w-px bg-light/40"
+                style={{ left: `${left}%` }}
+              />
+            ))}
+
+            {/* Glowing gradient ring indicator */}
+            <motion.span
+              aria-hidden
+              className="absolute top-0 z-10 size-5 rounded-full bg-linear-to-br from-indigo-400 via-purple-400 to-primary p-[2.5px] shadow-[0_0_12px_color-mix(in_srgb,var(--primary)_45%,transparent)]"
+              style={{ left: knobLeft }}
+            >
+              <span className="block size-full rounded-full bg-page" />
+            </motion.span>
+          </div>
+        </Container>
+      </div>
+    </div>
+  );
 }

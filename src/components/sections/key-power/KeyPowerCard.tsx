@@ -11,7 +11,14 @@ type KeyPowerCardProps = {
 export function KeyPowerCard ( { item, inverted = false }: KeyPowerCardProps )
 {
     return (
-        <article className={ cn( "group flex h-full flex-col gap-8 …", /* rest unchanged */ ) }>
+        <article
+            className={ cn(
+                "group flex h-full flex-col gap-8 rounded-[20px] border border-line p-6 transition duration-300 hover:-translate-y-1 hover:border-primary motion-reduce:hover:translate-y-0 sm:p-8",
+                inverted
+                    ? "bg-linear-to-t from-surface via-surface to-primary-deep/25"
+                    : "bg-linear-to-b from-surface via-surface to-primary-deep/25",
+            ) }
+        >
             <div className="flex size-20 shrink-0 items-center justify-center rounded-xl border border-line bg-glass transition duration-300 group-hover:border-primary motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:rotate-6">
                 <Image
                     src={ item.icon } alt="" width={ 48 } height={ 48 }

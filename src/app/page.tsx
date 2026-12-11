@@ -11,6 +11,7 @@ import { SmmProvider } from "@/components/sections/SmmProvider";
 import { KeyPower } from "@/components/sections/KeyPower";
 import { SocialMedia } from "@/components/sections/SocialMedia";
 import { Affiliate } from "@/components/sections/Affiliate";
+import { AffiliateWhyFlow } from "@/components/sections/AffiliateWhyFlow";
 import { WhyChoose } from "@/components/sections/WhyChoose";
 import { ClientFeedback } from "@/components/sections/ClientFeedback";
 import { BestProvider } from "@/components/sections/BestProvider";
@@ -39,9 +40,10 @@ export default function Home ()
           <SmmProvider />
           <KeyPower />
           <SocialMedia />
-          <Affiliate />
-
-          <WhyChoose />
+          <AffiliateWhyFlow>
+            <Affiliate />
+            <WhyChoose />
+          </AffiliateWhyFlow>
           <Advantages id="key-features" content={ keyFeatures } />
         </div>
         <ClientFeedback />

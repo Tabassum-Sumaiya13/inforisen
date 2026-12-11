@@ -5,6 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { keyPowerContent as c } from "@/data/key-power";
 import { KeyPowerCard } from "./key-power/KeyPowerCard";
+import { MovingOrangeGlow } from "@/components/motion/MovingOrangeGlow";
 import { Spotlight } from "@/components/motion/Spotlight";
 
 export function KeyPower ()
@@ -15,11 +16,8 @@ export function KeyPower ()
             aria-labelledby="key-power-title"
             className="relative overflow-hidden bg-page py-12 lg:py-20"
         >
-            {/* soft orange glow behind the cards */ }
-            <div
-                aria-hidden
-                className="pointer-events-none absolute left-1/2 top-1/2 h-[75%] w-[80%] -translate-x-1/2 -translate-y-1/2 bg-radial from-primary/30 via-primary/10 to-transparent blur-3xl"
-            />
+            {/* moving orange glow behind the cards */ }
+            <MovingOrangeGlow variant="center" />
             <Container className="relative flex flex-col items-center gap-12 lg:gap-[60px]">
                 <SectionHeading
                     tag={ c.tag }
@@ -32,8 +30,10 @@ export function KeyPower ()
                 <ul className="grid w-full gap-[30px] md:grid-cols-2 lg:grid-cols-3">
                     { c.items.map( ( item, i ) => (
                         <li key={ item.id }>
-                            <Reveal delay={ ( i % 3 ) * 0.08 } className="h-full">
-                                <KeyPowerCard item={ item } inverted={ i % 3 === 1 } />
+                            <Reveal delay={ i * 0.1 } className="h-full">
+                                <Spotlight className="h-full rounded-[20px]">
+                                    <KeyPowerCard item={ item } inverted={ i % 3 === 1 } />
+                                </Spotlight>
                             </Reveal>
                         </li>
                     ) ) }

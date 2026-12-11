@@ -1,0 +1,172 @@
+"use client";
+
+import { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { cn } from "@/lib/cn";
+
+export type GlowVariant = "sides" | "edges" | "center" | "right" | "corners";
+
+type OrbSpec = {
+  className: string;
+  x: number[];
+  y: number[];
+  scale: number[];
+  duration: number;
+};
+
+const VARIANTS: Record<
+  GlowVariant,
+  { wrapperClass?: string; orbs: OrbSpec[] }
+> = {
+  // Counter section: two large left/right orange star glows
+  sides: {
+    wrapperClass: "[[data-theme=light]_&]:opacity-40",
+    orbs: [
+      {
+        className:
+          "-left-[160px] top-0 h-[680px] w-[660px] rounded-full bg-radial from-primary/50 via-primary/18 to-transparent blur-3xl",
+        x: [0, 240, 80, 0],
+        y: [-30, 90, -50, -30],
+        scale: [0.9, 1.18, 0.95, 0.9],
+        duration: 7.5,
+      },
+      {
+        className:
+          "-right-[160px] top-0 h-[680px] w-[660px] rounded-full bg-radial from-primary/50 via-primary/18 to-transparent blur-3xl",
+        x: [0, -240, -80, 0],
+        y: [40, -80, 50, 40],
+        scale: [1.1, 0.88, 1.15, 1.1],
+        duration: 8.5,
+      },
+    ],
+  },
+  // Advantages / Key Features sections: two 600px edge ellipses
+  edges: {
+    orbs: [
+      {
+        className:
+          "-left-[260px] bottom-[-220px] size-[600px] rounded-full bg-primary/28 blur-[140px] [[data-theme=light]_&]:bg-primary/15",
+        x: [0, 220, 60, 0],
+        y: [0, -130, -30, 0],
+        scale: [0.92, 1.18, 0.96, 0.92],
+        duration: 8,
+      },
+      {
+        className:
+          "-right-[260px] top-[60px] size-[600px] rounded-full bg-primary/28 blur-[140px] [[data-theme=light]_&]:bg-primary/15",
+        x: [0, -220, -60, 0],
+        y: [0, 120, 30, 0],
+        scale: [1.08, 0.9, 1.16, 1.08],
+        duration: 9,
+      },
+    ],
+  },
+  // KeyPower section: wide central warm glow behind the 9 cards
+  center: {
+    orbs: [
+      {
+        className:
+          "left-1/2 top-1/2 h-[72%] w-[76%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-primary/32 via-primary/12 to-transparent blur-3xl",
+        x: [-160, 180, -80, -160],
+        y: [-90, 110, -50, -90],
+        scale: [0.92, 1.14, 0.96, 0.92],
+        duration: 9,
+      },
+    ],
+  },
+  // Affiliate section: right-side ambient glow behind illustration
+  right: {
+    orbs: [
+      {
+        className:
+          "right-0 top-1/2 h-[110%] w-[58%] -translate-y-1/2 rounded-full bg-radial from-primary/22 via-primary/8 to-transparent blur-3xl",
+        x: [0, -180, 40, 0],
+        y: [-60, 80, -40, -60],
+        scale: [0.92, 1.16, 0.96, 0.92],
+        duration: 8,
+      },
+    ],
+  },
+  // BestProvider section: diagonal top-left and bottom-right glows
+  corners: {
+    orbs: [
+      {
+        className:
+          "-left-[18%] top-0 h-[58%] w-[58%] rounded-full bg-radial from-primary/28 via-primary/10 to-transparent blur-3xl",
+        x: [0, 220, 60, 0],
+        y: [0, 140, -40, 0],
+        scale: [0.92, 1.16, 0.96, 0.92],
+        duration: 8.5,
+      },
+      {
+        className:
+          "-right-[18%] bottom-0 h-[58%] w-[58%] rounded-full bg-radial from-primary/24 via-primary/8 to-transparent blur-3xl",
+        x: [0, -220, -60, 0],
+        y: [0, -140, 40, 0],
+        scale: [1.08, 0.9, 1.14, 1.08],
+        duration: 9.5,
+      },
+    ],
+  },
+};
+
+export function MovingOrangeGlow({
+  variant,
+  className,
+}: {
+  variant: GlowVariant;
+  className?: string;
+}) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const scrollY = useTransform(scrollYProgress, [0, 1], [-42, 42]);
+
+  const spec = VARIANTS[variant];
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden
+      className={cn(
+        "pointer-events-none absolute inset-0 overflow-hidden",
+        spec.wrapperClass,
+        className,
+      )}
+    >
+      <motion.div
+        className="relative size-full"
+        style={reduce ? undefined : { y: scrollY }}
+      >
+        {spec.orbs.map((orb, i) => (
+          <motion.span
+            key={i}
+            className={cn("absolute will-change-transform", orb.className)}
+            animate={
+              reduce
+                ? undefined
+                : {
+                    x: orb.x,
+                    y: orb.y,
+                    scale: orb.scale,
+                  }
+            }
+            transition={{
+              duration: orb.duration,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
+      </motion.div>
+    </div>
+  );
+}

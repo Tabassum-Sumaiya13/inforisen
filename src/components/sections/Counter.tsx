@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CountUp } from "@/components/ui/CountUp";
 import { Reveal } from "@/components/ui/Reveal";
+import { MovingOrangeGlow } from "@/components/motion/MovingOrangeGlow";
 import { Spotlight } from "@/components/motion/Spotlight";
 import { cn } from "@/lib/cn";
 
@@ -30,11 +31,8 @@ export function Counter ()
 {
     return (
         <section id="stats" className="relative overflow-hidden pb-5 pt-16 lg:pt-[133px]">
-            {/* orange side glows (Figma star-2 / star-3, 672 x 723, blurred) */ }
-            <div aria-hidden className="pointer-events-none absolute inset-0 [[data-theme=light]_&]:opacity-40">
-                <div className="absolute -left-[186px] top-0 h-[723px] w-[672px] bg-[radial-gradient(ellipse_at_center,rgba(255,138,61,0.55),transparent_65%)]" />
-                <div className="absolute -right-[186px] top-0 h-[723px] w-[672px] bg-[radial-gradient(ellipse_at_center,rgba(255,138,61,0.55),transparent_65%)]" />
-            </div>
+            {/* moving orange side glows (Figma star-2 / star-3, 672 x 723, blurred) */ }
+            <MovingOrangeGlow variant="sides" />
 
             <Container className="relative flex flex-col items-center gap-[60px]">
                 <div className="flex w-full flex-wrap justify-center gap-[31px]">

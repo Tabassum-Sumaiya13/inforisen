@@ -24,17 +24,30 @@ export function StepCard ( { step, index }: StepCardProps )
     // desktop: III bottom-right, IV bottom-left (snake flow); mobile keeps DOM order
     const pos = index === 2 ? "lg:col-start-2 lg:row-start-2" : index === 3 ? "lg:col-start-1 lg:row-start-2" : undefined;
 
-    // emerge tied to scroller progress: card i finishes at 30% + i*13% of
-    // the pass, so the last card is fully visible at 82% — well before the
-    // section scrolls past
+    // emerge timed to the line: each card finishes emerging just as the
+    // fill reaches its badge (arrivals measured by StepPath), so the line
+    // never draws into a card that has not appeared yet. Card 1 starts
+    // slightly before the pin so it is already emerging when the pin lands.
     const reduce = useReducedMotion();
-    const ctxProgress = useContext( StepProgressContext );
+    const ctx = useContext( StepProgressContext );
     const fallback = useMotionValue( 1 );
-    const progress = ctxProgress ?? fallback;
-    const start = index * 0.13;
-    const opacity = useTransform( progress, [ start, start + 0.3 ], [ 0, 1 ] );
-    const y = useTransform( progress, [ start, start + 0.3 ], [ 36, 0 ] );
-    const cardScale = useTransform( progress, [ start, start + 0.3 ], [ 0.94, 1 ] );
+    const progress = ctx?.progress ?? fallback;
+    const a = ctx?.arrivals ?? [];
+    const hasA = a.length > index;
+    // Never start emerging before the line has passed the previous badge, and
+    // keep a minimum emergence window. The first hop (card 1 -> card 2) is only
+    // the 60px gap (~5% of the path), so a fixed 0.18 lead-in used to start
+    // card 2 before progress 0 — both cards were already shown when the pin landed.
+    const MIN_WINDOW = 0.08;
+    const start = hasA
+        ? ( index === 0 ? 0.0 : Math.max( a[ index - 1 ], a[ index ] - 0.14 ) )
+        : Math.max( 0, index * 0.16 );
+    const end = hasA
+        ? ( index === 0 ? 0.07 : Math.max( a[ index ], start + MIN_WINDOW ) )
+        : Math.min( 1, start + 0.12 );
+    const opacity = useTransform( progress, [ start, end ], [ 0, 1 ] );
+    const y = useTransform( progress, [ start, end ], [ 28, 0 ] );
+    const cardScale = useTransform( progress, [ start, end ], [ 0.95, 1 ] );
 
     return (
         <motion.li className={ pos } style={ reduce ? undefined : { opacity, y, scale: cardScale } }>

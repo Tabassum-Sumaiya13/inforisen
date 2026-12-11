@@ -1,36 +1,46 @@
 "use client";
 
 import { Fragment } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { cn } from "@/lib/cn";
 
 export type RevealLine = { text: string; className?: string };
 
-type WordRevealProps = { lines: RevealLine[]; className?: string; delay?: number };
+type WordRevealProps = { lines: RevealLine[]; className?: string; delay?: number; as?: "h1" | "h2"; inView?: boolean };
 
-export function WordReveal ( { lines, className, delay = 0 }: WordRevealProps )
+export function WordReveal ( { lines, className, delay = 0, as: heading = "h1", inView = false }: WordRevealProps )
 {
     const reduce = useReducedMotion();
+    const Heading = heading === "h2" ? motion.h2 : motion.h1;
     const words = lines.map( ( l ) => l.text.split( " " ) );
-    const starts = words.map( ( _, i ) => words.slice( 0, i ).reduce( ( n, w ) => n + w.length, 0 ) );
+
+    // Trigger on the heading box itself (words start clipped inside their
+    // overflow-hidden wrappers, so observing each word would never fire);
+    // children inherit the show state and stagger in word order.
+    const parentVariants: Variants = {
+        hidden: {},
+        show: { transition: { staggerChildren: 0.06, delayChildren: delay } },
+    };
+    const wordVariants: Variants = {
+        hidden: { y: reduce ? 0 : "110%" },
+        show: { y: 0, transition: { duration: 0.7, ease: [ 0.22, 1, 0.36, 1 ] } },
+    };
 
     return (
-        <h1 className={ className }>
+        <Heading
+            className={ className }
+            variants={ parentVariants }
+            initial="hidden"
+            { ...( inView
+                ? { whileInView: "show", viewport: { once: true, margin: "-60px" } }
+                : { animate: "show" } ) }
+        >
             { lines.map( ( line, li ) => (
                 <span key={ line.text } className={ cn( "block", line.className ) }>
                     { words[ li ].map( ( word, wi ) => (
                         <Fragment key={ `${ word }-${ wi }` }>
                             <span className="-mb-[0.1em] inline-block overflow-hidden pb-[0.1em] align-bottom">
-                                <motion.span
-                                    className="inline-block"
-                                    initial={ reduce ? false : { y: "110%" } }
-                                    animate={ { y: 0 } }
-                                    transition={ {
-                                        delay: delay + ( starts[ li ] + wi ) * 0.06,
-                                        duration: 0.7,
-                                        ease: [ 0.22, 1, 0.36, 1 ],
-                                    } }
-                                >
+                                <motion.span className="inline-block" variants={ wordVariants }>
                                     { word }
                                 </motion.span>
                             </span>
@@ -39,6 +49,6 @@ export function WordReveal ( { lines, className, delay = 0 }: WordRevealProps )
                     ) ) }
                 </span>
             ) ) }
-        </h1>
+        </Heading>
     );
 }

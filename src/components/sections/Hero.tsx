@@ -1,10 +1,10 @@
-import Image from "next/image";
 import { Lock } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { WordReveal, type RevealLine } from "@/components/ui/WordReveal";
+import { HeroBackground } from "./HeroBackground";
 import { HeroVisual } from "./HeroVisual";
 
 const HERO_LINES: RevealLine[] = [
@@ -20,20 +20,8 @@ export function Hero ()
       id="home"
       className="relative min-h-[960px] overflow-hidden bg-page pb-16 pt-28 lg:pt-24"
     >
-      {/* dark mode: Figma background */ }
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 mx-auto max-w-[1920px] [[data-theme=light]_&]:hidden"
-      >
-        <Image
-          src="/images/hero/hero-bg.png"
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 1920px) 1920px, 100vw"
-          className="object-cover object-top"
-        />
-      </div>
+      {/* dark mode: Figma background with rotateable Earth vector */ }
+      <HeroBackground />
 
       {/* light mode: soft orange glows */ }
       <div
@@ -42,8 +30,8 @@ export function Hero ()
       />
 
       {/* ---------- content ---------- */ }
-      <Container className="relative grid items-center gap-10 lg:grid-cols-[654fr_730fr] lg:gap-4">
-        <div className="flex flex-col gap-12">
+      <Container className="pointer-events-none relative z-10 grid items-center gap-10 lg:grid-cols-[654fr_730fr] lg:gap-4">
+        <div className="pointer-events-auto flex flex-col gap-12">
           <div className="flex flex-col gap-4">
             <div className="flex flex-col items-start gap-2">
               <Reveal>

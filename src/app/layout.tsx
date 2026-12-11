@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter, Poetsen_One } from "next/font/google";
 import "lenis/dist/lenis.css";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { AmbientPointerGlow } from "@/components/motion/AmbientPointerGlow";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--nf-geist" });
@@ -39,8 +40,11 @@ export default function RootLayout ( { children }: LayoutProps<"/"> )
           } }
         />
       </head>
-      <body><SmoothScroll />
-        { children }</body>
+      <body>
+        <SmoothScroll />
+        <AmbientPointerGlow />
+        { children }
+      </body>
     </html>
   );
 }

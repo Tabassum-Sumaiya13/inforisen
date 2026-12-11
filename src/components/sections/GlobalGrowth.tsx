@@ -1,11 +1,13 @@
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Tag } from "@/components/ui/Tag";
+import { WordReveal } from "@/components/ui/WordReveal";
+import { FloatingStars, type StarSpec } from "@/components/motion/FloatingStars";
 
 // size, left, top on the 1920 x 395 canvas (opacity 0.5)
-const STARS = [
+const STARS: StarSpec[] = [
   { size: 14, left: 996, top: 25 },
   { size: 21, left: 127, top: 328 },
   { size: 56, left: 495, top: 300 },
@@ -19,34 +21,21 @@ const STARS = [
 export function GlobalGrowth() {
   return (
     <section id="about" className="relative overflow-hidden py-16 lg:py-20">
-      {/* twinkling stars (swap Star for the exported SVG later) */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
-        {STARS.map((s, i) => (
-          <Star
-            key={i}
-            className="absolute animate-pulse fill-primary text-primary opacity-50"
-            style={{
-              width: s.size,
-              height: s.size,
-              left: `${(s.left / 1920) * 100}%`,
-              top: `${(s.top / 395) * 100}%`,
-              animationDelay: `${i * 0.4}s`,
-            }}
-          />
-        ))}
-      </div>
+      {/* moving + twinkling stars */}
+      <FloatingStars stars={ STARS } />
 
       <Container className="relative flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
         <Reveal className="flex max-w-[585px] flex-col gap-4">
           <Tag className="self-start">Global Leader in SMM</Tag>
-          <div className="flex flex-col gap-2">
-            <h2 className="font-mono text-[26px] font-semibold leading-[1.33] tracking-[-0.04em] text-primary sm:text-4xl">
-              #1 Global Growth Platform
-            </h2>
-            <p className="font-mono text-2xl font-medium leading-[1.4] tracking-[-0.04em] text-light sm:text-[32px]">
-              Join us today, and let&apos;s take your social media expertise to the next level!
-            </p>
-          </div>
+          <WordReveal
+            as="h2"
+            inView
+            className="font-mono text-2xl font-medium leading-[1.4] tracking-[-0.04em] text-light sm:text-[32px]"
+            lines={[
+              { text: "#1 Global Growth Platform", className: "text-[26px] font-semibold leading-[1.33] text-primary sm:text-4xl" },
+              { text: "Join us today, and let's take your social media expertise to the next level!", className: "mt-2" },
+            ]}
+          />
         </Reveal>
 
         <Reveal delay={0.15} className="flex max-w-[584px] flex-col items-start gap-6">

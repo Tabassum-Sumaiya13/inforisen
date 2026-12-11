@@ -1,0 +1,47 @@
+<svg width="1920" height="953" viewBox="0 0 1920 953" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_hero_arch" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="-8" width="1920" height="961">
+<path d="M0 -7.03125H1920V952.969H0V-7.03125Z" fill="#231F20"/>
+</mask>
+<g mask="url(#mask0_hero_arch)">
+<g opacity="0.6" filter="url(#filter0_d_hero_arch)">
+<circle cx="960" cy="839.969" r="720" fill="url(#paint1_linear_hero_arch)" mask="url(#hero_arch_fill_feather)"/>
+<circle cx="960" cy="839.969" r="680" stroke-width="80" stroke="url(#paint2_linear_hero_arch)" mask="url(#hero_arch_feather)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_hero_arch" x="144" y="23.9688" width="1632" height="1632" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feMorphology radius="16" operator="dilate" in="SourceAlpha" result="effect1_dilate_hero_arch"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="40" result="effect1_dropShadow_hero_arch"/>
+<feColorMatrix in="effect1_dropShadow_hero_arch" type="matrix" values="0 0 0 0 1 0 0 0 0 0.541176 0 0 0 0 0.239216 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_hero_arch"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_hero_arch" result="shape"/>
+</filter>
+<linearGradient id="paint1_linear_hero_arch" x1="960" y1="119.969" x2="960" y2="695.969" gradientUnits="userSpaceOnUse">
+<stop stop-color="#231F20"/>
+<stop offset="1" stop-color="#231F20" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint2_linear_hero_arch" x1="960" y1="119.969" x2="947" y2="623.469" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8A3D"/>
+<stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/>
+</linearGradient>
+<mask id="hero_arch_feather" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="953">
+<circle cx="960" cy="839.969" r="800" fill="url(#paint3_radial_hero_arch_feather)"/>
+</mask>
+<radialGradient id="paint3_radial_hero_arch_feather" cx="960" cy="839.969" r="800" gradientUnits="userSpaceOnUse">
+<stop offset="0.75" stop-color="#FFFFFF" stop-opacity="0"/>
+<stop offset="0.85" stop-color="#FFFFFF"/>
+<stop offset="0.88" stop-color="#FFFFFF"/>
+<stop offset="0.96" stop-color="#FFFFFF" stop-opacity="0"/>
+</radialGradient>
+<mask id="hero_arch_fill_feather" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="953">
+<circle cx="960" cy="839.969" r="800" fill="url(#paint4_radial_hero_arch_fill_feather)"/>
+</mask>
+<radialGradient id="paint4_radial_hero_arch_fill_feather" cx="960" cy="839.969" r="800" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFFFFF"/>
+<stop offset="0.825" stop-color="#FFFFFF"/>
+<stop offset="0.925" stop-color="#FFFFFF" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
